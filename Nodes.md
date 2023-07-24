@@ -16,7 +16,7 @@ class MyNode(desc.CommandLineNode):
 ```
 
 Most meshroom nodes are programmed as command line nodes. They use the command to call executables stored in `lib/meshroom/nodes/aliceVision`.\
-To make a python program executable, you can use pyinstaller. This will be covered in <a href="#building-the-executable">Building the executable</a>.\
+To make a python program executable, you can use pyinstaller. This will be covered in [[Building the Executable|Building-Executable]].\
 The benefit of Command Line Nodes is that the program is self-contained in an executable and doesn't depend on any other packages.
 
 <!-- <ul>
