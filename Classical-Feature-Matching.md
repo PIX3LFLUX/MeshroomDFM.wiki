@@ -51,4 +51,17 @@ In order for the algorithm to be used effectively in Photogrammetry, the followi
    2. The results are entered into a histogram with 36 bins 10° bins
    3. The maximum bin is the main orientation
 7. Determining the descriptor
+   1. A 16-element big grid is laid around the feature point in the direction of the orientation, where each element consists of 16 pixels
+   2. For every element in the grid, a histogram of 8 bins is calculated
+   3. The bins of all diagrams are stored in a vector of the size $16 \cdot 8 = 128$, that is called the descriptor
+
+**To sum up:** Because of the octaves with different downsampled images and the smoothing with the factor $\sigma$, the features are robust against scaling. Since the descriptor is calculated relative to it's orientation, this means that the features are also robust against rotation and distortion.
+
+### Feature Matching
+The next step in the image matching pipeline is feature matching, which searches for similar descriptors in different images. Because the descriptors are represented by vectors, the similarity can be calculated with the l2-distance as shown below.
+$$l2 = \sqrt{\sum_{i=0}^n{v_i^2}} \\
+\\
+mit: \\
+v = \begin{pmatrix}v_0 \\ v_1 \\ v_2 \\ \vdots \\ v_n \end{pmatrix}$$
+    
 
