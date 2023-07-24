@@ -1,5 +1,3 @@
-# Building the Executable
-
 If you want to use the Command Line Node to develop your custom Meshroom program, you have to build an executable, that actually runs your program.
 Most Alicevision Nodes are programmed in C++, this documentation however focuses on python. 
 
