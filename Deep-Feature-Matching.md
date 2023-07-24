@@ -49,7 +49,7 @@ Afterwards, a DNNS is carried out in the fifth layer to generate the initial mat
 As in Stage 0, a ratio test is used to filter the matches.
 
 ### Generating an initial Geometric Transformation Estimation
-Hierarchial refinement is not used in the Stage 0, instead an approximate geometric transformation is produced, by using the `cd.findHomography` function from the OpenCV library. With this approximate geometric transformation, the initial image B can be warped into an image B', which now approximately lays on image A.
+Hierarchial refinement is not used in the Stage 0, instead an approximate geometric transformation is produced, by using the `cv.findHomography` function from the OpenCV library. With this approximate geometric transformation, the initial image B can be warped into an image B', which now approximately lays on image A.
 
 The Stage 1 can now be used with the warped Image B', which according to the AUTHORS results in a better matching performance.
 
