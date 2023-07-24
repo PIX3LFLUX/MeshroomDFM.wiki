@@ -61,5 +61,12 @@ In order for the algorithm to be used effectively in Photogrammetry, the followi
 The next step in the image matching pipeline is feature matching, which searches for similar descriptors in different images. Because the descriptors are represented by vectors, the similarity can be calculated with the l2-distance as shown below.
 $$l2 = \sqrt{\sum_{i=0}^n{v_i^2}}$$
 TODO: check if l2-distance is used here.
+For every descriptor in image A, the l2-distance to every descriptor in image B is calculated. Afterwards the distances are sorted from minimum to maximum distance and a ratio test is carried out.
+This test calculates the ratio between the best matching descriptors (the ones with minimal l2-distance) and the second best matching descriptors. If the ratio is above a certain threshold, the match is discarded, otherwise the features are matched.
+
+### Geometric Transformation Estimation
+TODO: this section
+
+
     
 
