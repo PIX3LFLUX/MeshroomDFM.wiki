@@ -9,6 +9,30 @@ The following section of this wiki examines the paper "DFM: A performance baseli
 # Architecture
 The DFM algorithm uses a pretrained VGG-19 convolutional neural network, which consists of 16 convolutional layers and three fully connected layers. Since the aim of the feature matching algorithm is not object detection, only the first five convolutional layers are used for DFM.
 
+## Generating the Feature Maps
 First the images A and B, that should be matched are propagated through the network and the feature maps at each layer are extracted. We call the feature maps $F_A^L$ and $F_B^L$, where L stands for the corresponding layer of the feature map.
 Each of the feature maps consists of multiple 2D-matrices (images), that correspond to the activations of the input image at a specific layer.
-Next a Dense Nearest Neighbour Search (DNNS) is carried out in the deepest (5th) layer of the network. Here, potential matches are calculated, by calculated their l2-distance.
+
+## Dense Nearest Neighbor Search (DNNS)
+Next a Dense Nearest Neighbor Search (DNNS) is carried out in the deepest (5th) layer of the network. Here, potential matches are found, by calculating the l2-distance between feature points from image A and feature points from image B as follows.
+1. Take a feature point from image A.
+2. Calculate the l2-distance between this feature point and every feature point in image B.
+3. Keep the feature points with the lowest l2-distance (best match) and the second lowest l2-distance (2nd best match).
+4. Repeat steps 1-3 for every feature point in image A.
+
+## Ratio Test
+After finding all possible matching features, the features are filtered by carrying out a ratio test between the best and second best matches. If the ratio between best match and second best match is below a certain threshold, the match is kept, otherwise it's discarded.
+
+## Hierarchial Refinement
+Since the features have been extracted in the lowest layer, the resolution and therefore positioning of these features is very poor. The original image has been downsampled by the factor 16 in the fifth image, therefore we need to refine these original matches.
+In order to do that, for every feature point, the area in the layer above is selected, that influences that feature point. Since the image is downsampled by 2x2 max pooling layers, this area is always 4 pixels.
+
+In this area, DNNS is carried out again.
+This can have three possible outcomes, as displayed in IMAGE XXX. 
+1. The match is refined and propagates another layer up.
+2. The match is discarded
+3. The match is split into multiple matches
+
+# Two Stage Architecture
+The above described architecture didn't yield satisfying results for images, that are very twisted or distorted as the author DESCRIBES.
+Therefore, they propose the two stage approach, where another stage is added before.
