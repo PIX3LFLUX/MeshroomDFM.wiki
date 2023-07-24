@@ -1,19 +1,19 @@
 # Overview
-## [About the Project](https://github.com/mirkosprojects/MeshroomDFM#readme)
+### [About the Project](https://github.com/mirkosprojects/MeshroomDFM#readme)
 
-## [Installation](https://github.com/mirkosprojects/MeshroomDFM#getting-started)
+### [Installation](https://github.com/mirkosprojects/MeshroomDFM#getting-started)
 
-## [Usage](https://github.com/mirkosprojects/MeshroomDFM#usage)	 
+### [Usage](https://github.com/mirkosprojects/MeshroomDFM#usage)	 
 
 # Research
-## [Home](Home)
+### [Home](Home)
 
-## [Classical Feature Matching](Classical-Feature-Matching)
+### [Classical Feature Matching](Classical-Feature-Matching)
 
-## [Deep Feature Matching](Deep-Feature-Matching)
+### [Deep Feature Matching](Deep-Feature-Matching)
 
 # Developer Documentation
 
-## [Meshroom](Meshroom)
+### [Meshroom](Meshroom)
 
   
