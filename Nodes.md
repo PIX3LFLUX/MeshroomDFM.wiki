@@ -1,12 +1,3 @@
-Meshroom is a Graphical User Interface (GUI) for the photogrammetry program AliceVision. For ease of understanding, the term Meshroom is used below to refer to the entire photogrammetry program.
-
-Part of this project, was to deploy a Feature Matching Algorithm into a real-world use case, specifically 3D-Scanning. In order to achieve this, the photogrammetry program Meshroom was used and the following part of the Wiki will serve as developer documentation for future research and development.
-
-### Additional Meshroom Developer Documentation
-  * [Official Documentation][meshroom-node-documentation]
-  * [DevDoc][meshroom-developer-documentation]
-
-# Nodes
 The Meshroom Photogrammetry Pipeline consists of multiple elements called Nodes. A node represents an independent task or program, that can be executed by the pipeline. Custom Meshroom plugins can be written as nodes and placed inside the pipeline via the User Interface. A node has input and output parameters, that can either be entered by the user or connected to the inputs and outputs of other nodes.
 
   > [!IMPORTANT]  
