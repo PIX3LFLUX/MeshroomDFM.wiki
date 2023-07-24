@@ -54,6 +54,6 @@ Hierarchial refinement is not used in the Stage 0, instead an approximate geomet
 The Stage 1 can now be used with the warped Image B', which according to the AUTHORS results in a better matching performance.
 
 ## Two Stage Approach
-The algorithm can be run with one of the two following combinations.
+The algorithm can be run in one of the two following configurations.
 * **Stage 0 & Stage 1:** Promises better performance for images, that are very distorted or twisted.
 * **Stage 1:** Is generally faster and yields similar performance for images, that are good aligned.
