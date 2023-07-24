@@ -5,13 +5,10 @@
 
 # Research
 ### [Home](Home)
-
 ### [Classical Feature Matching](Classical-Feature-Matching)
-
 ### [Deep Feature Matching](Deep-Feature-Matching)
 
 # Developer Documentation
-
 ### [Meshroom](Meshroom)
 
   
