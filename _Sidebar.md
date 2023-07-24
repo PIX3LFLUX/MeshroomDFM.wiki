@@ -1,8 +1,6 @@
 # Overview
 ### [About the Project](https://github.com/mirkosprojects/MeshroomDFM#readme)
-
 ### [Installation](https://github.com/mirkosprojects/MeshroomDFM#getting-started)
-
 ### [Usage](https://github.com/mirkosprojects/MeshroomDFM#usage)
 
 # Research
