@@ -130,6 +130,7 @@ class DeepFeatureMatching(desc.CommandLineNode):
 
 ![Deep Feature Matching Parameters inside the Meshroom Interface][dfm-parameters]
 
+
 The code above shows the complete implementation of the DeepFeatureMatching Node. It contains the two file inputs `sfmData` and `imagePairs`, one integer input `minMatches` and two file outputs `matches` and `features`. The inputs and outputs are displayed in Meshroom as shown in the picture.
 
 The `commandLine` variable gets executed in the shell. There are two options to construct the variable:
@@ -218,7 +219,7 @@ After the build is completed, you can place the executable in the `aliceVision/b
 [dfm-pipeline]: images/dfm_pipeline.png
 [photogrammetry-pipeline]: images/photogrammetry_pipeline.png
 [dfm-result]: images/dfm_result.png
-[dfm-parameters]: images/dfm_parameters.png
+[dfm-parameters]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/dfm_parameters.png
 [dfm-analyzer-parameters]: images/dfm_analyzer_parameters.png
 [dfm-imagertree-parameters]: images/dfm_imagetree_parameters.png
 [meshroom-developer-documentation]: https://github.com/natowi/meshroom_external_plugins/wiki/2-DevDoc
