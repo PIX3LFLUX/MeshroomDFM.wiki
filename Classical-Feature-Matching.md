@@ -59,9 +59,7 @@ In order for the algorithm to be used effectively in Photogrammetry, the followi
 
 ### Feature Matching
 The next step in the image matching pipeline is feature matching, which searches for similar descriptors in different images. Because the descriptors are represented by vectors, the similarity can be calculated with the l2-distance as shown below.
-$$l2 = \sqrt{\sum_{i=0}^n{v_i^2}} \\
-\\
-mit: \\
-v = \begin{pmatrix}v_0 \\ v_1 \\ v_2 \\ \vdots \\ v_n \end{pmatrix}$$
+$$l2 = \sqrt{\sum_{i=0}^n{v_i^2}}$$
+TODO: check if l2-distance is used here.
     
 
