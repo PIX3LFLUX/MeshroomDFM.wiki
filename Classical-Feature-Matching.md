@@ -21,9 +21,34 @@ TODO: Description of corners
 ### Feature Detection / Feature Extraction and Feature Description
 The Feature Detection algorithm searches for edges and corners in the given images, as described above.
 Todays most used algorithm is called Scale Invariant Feature Transform (SIFT), which was initially proposed by David G. Lowe in XX.XX.XXX.
+
+#### Requirements for the algorithm
 In order for the algorithm to be used effectively in Photogrammetry, the following key-performance-indicators have to be met:
 * Scale Independent
 * Robust against image noise
 * More KPIs
 
+#### Description of the SIFT algorithm
+1. First a Gauß-Pyramid is created as displayed in image X on the left
+   1. The lowest image in the pyramid is the original image
+   2. The image above is smoothed with the scale parameter $\sigma$
+   3. This is repeated for a defined number of layers
+   4. All of the layers together are called octave
+   5. After an octave is finished, the image is scaled down so that it is only $\frac{1}{4}$ the size of the original image
+   6. The steps i-v are repeated, so that a pyramid of multiple octaves is created
+2. The Difference of Gaussian (DoG) pyramid can now be calculated, by subtracting the neighboring images in an octave (see image X right)
+3. Searching for extrema
+   1. In the two middle images of an octave, the algorithm searches for extrema, by looking at each pixel and determining, if it has the maximum or minimum value of it's neighboring 8 pixels and it's respective 9 neighboring pixels of the upper and lower layer.
+   2. This step is repeated in every octave
+4. Upscaling the extrema
+   1. The extrema in the upper octaves are given in downscaled pixel-coordinates, they have to be upscaled to the original pixel-coordinates
+   2. TODO: How is this done
+5. Filtering the found features
+   1. First features are filtered, by discarding features with low contrast
+   2. Second features are discarded, if they are edges
+6. Determining the orientation
+   1. In a defined region around the feature, the gradient orientations of each pixel are calculated and weighted with a function that is antiproportional to the pixel-distance from the feature
+   2. The results are entered into a histogram with 36 bins 10° bins
+   3. The maximum bin is the main orientation
+7. Determining the descriptor
 
