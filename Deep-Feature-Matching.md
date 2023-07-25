@@ -60,7 +60,42 @@ The algorithm can be run in one of the two following configurations.
 * **Stage 0 & Stage 1:** Promises better performance for images, that are very distorted or twisted.
 * **Stage 1:** Is generally faster and yields similar performance for images, that are good aligned.
 
+# Testing the Algorithm
+To test the matching performance of the DFM-Algorithm against classical feature extraction algorithms like SIFT, SURF or AKAZE, the [HPatches][hpatches] dataset has been used. It consists of groups of images with different illuminations and viewing angles, as well as the homographies, that map the positions of the images against each other. 
+
+The testing of the algorithms has been performed with a modified version of the [Image Matching Evaluation][ime-url] repository, where two benchmarks for the performance of an algorithm are proposed.
+
+### Mean Matching Accuracy (MMA)
+![Mean Matching Accuracy of different algorithms on the HPatches dataser][mma]
+MMA is calculated, by first projecting the positions of the features from image A onto the image B, using the ground-truth homography, that comes with the HPatches dataset. 
+Afterwards, the distance between the features from image B and the projected features from image A can be calculated in pixel-distance.
+To plot the results, the parameter threshold is created, where features with a distance below the threshold are evaluated with an accuracy of 100% and features below or at the threshold with an accuracy of 0%. Calculating the mean value for all matches results in the MMA-plots shown above.
+
+In the initial test with the hpatches dataset, the MMA of the dfm-algorithm is better for every pixel threshold.
+
+### Homography Estimation Accuracy (HEA)
+![Homography Estimation Accuracy of different algorithms on the HPatches dataser][hea]
+Only using MMA as a performance measurement isn't enough, since an algorithm that only produces a few, poorly distributed matches would still produce very good results. Such an algorithm however would not be viable for geometric estimation.
+This is the reason, why it is very common, to provide a table with the number of matches along with the plots.
+Another way to measure matching performance is by using the Homography Estimation Accuracy.
+
+To calculate HEA, a geometric transformation between image A and image B is calculated from the matched features. Afterwards, the four edges of the image A can be projected onto the image B and the mean pixel-distance between the edges can be calculated.
+As in MMA, a threshold is defined for plotting and the accuracy is 100%, if the distance lays is that threshold and otherwise 0.
+Lastly, the results of all images are averaged and plotted in the image above.
+
+
+
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Meshroom-Overview"><strong>Meshroom »</strong></a></p>
 
 [dfm-architecture]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/dfm_architecture.png
 [hierarchial-refinement]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hierarchial_refinement.png
+[hpatches]: https://github.com/hpatches/hpatches-dataset
+[ime-url]: https://github.com/ufukefe/IME
+[mma]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/mma.png
+[hea]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea.png
+[mma-sp]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/mma_sp.png
+[hea-sp]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea_sp.png
+[mma-speckle]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/mma_speckle.png
+[hea-speckle]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea_speckle.png
+[mma-all]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/mma_all.png
+[hea-all]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea_all.png
