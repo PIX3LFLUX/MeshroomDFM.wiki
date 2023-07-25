@@ -6,7 +6,16 @@ Part of this project, was to deploy a Feature Matching Algorithm into a real-wor
   * [Official Documentation](https://meshroom-manual.readthedocs.io/en/latest/feature-documentation/core/nodes.html)
   * [DevDoc](https://github.com/natowi/meshroom_external_plugins/wiki/2-DevDoc)
 
+## Meshroom User Interface
+
+![meshroom_program](https://github.com/mirkosprojects/MeshroomDFM/assets/79911312/05542e82-0919-48a2-b3c4-fc438ba33048)
+
+The above image displays the Meshroom User Interface. It is split into the _Images_, _Image Viewer_, _3D Viewer_ and _Graph Editor_ Sections.\
+Images can be imported by dragging and dropping them into the Images Section.\
+In the Graph Editor section, the current pipeline is displayed. It can be edited by right clicking and adding new nodes or selecting a node and changing it's parameters.\
+The 3D Viewer section can display different outputs of the pipeline, such as the Point Cloud or Meshing.
+
 \
 \
 \
-**Continue with the [[Nodes Documentation|Nodes]]**
+**Continue with the [[Node Documentation|Nodes]]**
