@@ -57,3 +57,5 @@ The Stage 1 can now be used with the warped Image B', which according to the AUT
 The algorithm can be run in one of the two following configurations.
 * **Stage 0 & Stage 1:** Promises better performance for images, that are very distorted or twisted.
 * **Stage 1:** Is generally faster and yields similar performance for images, that are good aligned.
+
+<p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Meshroom-Overview"><strong>Meshroom »</strong></a></p>
