@@ -7,6 +7,7 @@ The Deep Feature Matching algorithm proposes an all-in-one solution, where featu
 The following section of this wiki examines the paper "DFM: A performance baseline for Deep Feature Matching" in order to determine, if it is viable for the proposed application. Some experiments with noisy images and different algorithms will be carried out.
 
 # Architecture
+![Architecture of the DFM algorithm][dfm-architecture]
 The DFM algorithm uses a pretrained VGG-19 convolutional neural network, which consists of 16 convolutional layers and three fully connected layers. Since the aim of the feature matching algorithm is not object detection, only the first five convolutional layers are used for DFM.
 
 ## Stage 1
@@ -26,14 +27,15 @@ Next a Dense Nearest Neighbor Search (DNNS) is carried out in the deepest (5th) 
 After finding all possible matching features, the features are filtered by carrying out a ratio test between the best and second best matches. If the ratio between best match and second best match is below a certain threshold, the match is kept, otherwise it's discarded.
 
 ### Hierarchial Refinement
+![Hierarchial refinement of feature matches][hierarchial-refinement]
 Since the features have been extracted in the lowest layer, the resolution and therefore positioning of these features is very poor. The original image has been downsampled by the factor 16 in the fifth image, therefore we need to refine these original matches.
 In order to do that, for every feature point, the area in the layer above is selected, that influences that feature point. Since the image is downsampled by 2x2 max pooling layers, this area is always 4 pixels.
 
 In this area, DNNS is carried out again.
-This can have three possible outcomes, as displayed in IMAGE XXX. 
-1. The match is refined and propagates another layer up.
-2. The match is discarded
-3. The match is split into multiple matches
+This can have three possible outcomes, that can be observed in the illustration above on the right side. 
+1. The match is refined and propagates another layer up (purple and green matches)
+2. The match is discarded (yellow match)
+3. The match is split into multiple matches (blue match)
 
 ## Stage 0
 The above described architecture didn't yield satisfying results for images, that are very twisted or distorted as the author DESCRIBES.
@@ -59,3 +61,6 @@ The algorithm can be run in one of the two following configurations.
 * **Stage 1:** Is generally faster and yields similar performance for images, that are good aligned.
 
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Meshroom-Overview"><strong>Meshroom »</strong></a></p>
+
+[dfm-architecture]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/dfm_architecture.png
+[hierarchial-refinement]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hierarchial_refinement.png
