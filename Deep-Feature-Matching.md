@@ -65,8 +65,10 @@ To test the matching performance of the DFM-Algorithm against classical feature 
 
 The testing of the algorithms has been performed with a modified version of the [Image Matching Evaluation][ime-url] repository, where two benchmarks for the performance of an algorithm are proposed.
 
+## Initial Test
+
 ### Mean Matching Accuracy (MMA)
-![Mean Matching Accuracy of different algorithms on the HPatches dataser][mma]
+![Mean Matching Accuracy of different algorithms on the HPatches dataset][mma]
 MMA is calculated, by first projecting the positions of the features from image A onto the image B, using the ground-truth homography, that comes with the HPatches dataset. 
 Afterwards, the distance between the features from image B and the projected features from image A can be calculated in pixel-distance.
 To plot the results, the parameter threshold is created, where features with a distance below the threshold are evaluated with an accuracy of 100% and features below or at the threshold with an accuracy of 0%. Calculating the mean value for all matches results in the MMA-plots shown above.
@@ -74,7 +76,7 @@ To plot the results, the parameter threshold is created, where features with a d
 In the initial test with the hpatches dataset, the MMA of the dfm-algorithm is better for every pixel threshold.
 
 ### Homography Estimation Accuracy (HEA)
-![Homography Estimation Accuracy of different algorithms on the HPatches dataser][hea]
+![Homography Estimation Accuracy of different algorithms on the HPatches dataset][hea]
 Only using MMA as a performance measurement isn't enough, since an algorithm that only produces a few, poorly distributed matches would still produce very good results. Such an algorithm however would not be viable for geometric estimation.
 This is the reason, why it is very common, to provide a table with the number of matches along with the plots.
 Another way to measure matching performance is by using the Homography Estimation Accuracy.
@@ -83,7 +85,20 @@ To calculate HEA, a geometric transformation between image A and image B is calc
 As in MMA, a threshold is defined for plotting and the accuracy is 100%, if the distance lays is that threshold and otherwise 0.
 Lastly, the results of all images are averaged and plotted in the image above.
 
+The HEA results show, that dfm still produces the best results for illumination changes at every threshold, however in the viewpoint changes, specifically at lower thresholds, most classical algorithms produce better results. At the 10px threshold, dfm catches up to SIFT and even surpasses KAZE. This suggests, that the dfm-algorithm is most useful for illumination changes and can be used for viewpoint changes, however with a larger pixel-distance to the ground-truth as SIFT or AKAZE.
 
+## Testing Noisy Images
+### Mean Matching Accuracy
+![Mean Matching Accuracy of different algorithms using noisy images][mma-all]
+
+### Homography Estimation Accuracy
+![Homography Estimation Accuracy of different algorithms using noisy images][hea-all]
+
+In order to test the matching performance of the algorithms on noisy images, the [skimage][skimage] package was used to add artificial noise to the dataset.
+Specifically speckle and salt & pepper noise was used to simulate noise in real world applications.
+The two images above show the MMA and HEA results of the algorithms, where the straight line represents the original images, the dotted line represents images with speckle noise and the dashed line represents the images with salt & pepper noise.
+
+As seen in the initial test, dfm has a better MMA, but falls behind in HEA.
 
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Meshroom-Overview"><strong>Meshroom »</strong></a></p>
 
@@ -91,6 +106,7 @@ Lastly, the results of all images are averaged and plotted in the image above.
 [hierarchial-refinement]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hierarchial_refinement.png
 [hpatches]: https://github.com/hpatches/hpatches-dataset
 [ime-url]: https://github.com/ufukefe/IME
+[skimage]: https://scikit-image.org/
 [mma]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/mma.png
 [hea]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea.png
 [mma-sp]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/mma_sp.png
