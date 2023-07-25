@@ -30,7 +30,7 @@ The goal of this project is to replace the classical Photogrammetry Pipeline Nod
 
 Since Developer Documentation for creating custom Meshroom Nodes is hard to come by, this project will also give you step by step instructions for building and deploying Meshroom Nodes using python and pyinstaller.
 
-<p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Getting-Started"><strong>Getting Started »</strong></a></p>
+<p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Installation"><strong>Installation »</strong></a></p>
 
 
 
