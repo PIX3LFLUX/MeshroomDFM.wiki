@@ -144,8 +144,6 @@ The `commandLine` variable gets executed in the shell. There are two options to 
 > Additional GUI Elements can be found in [DevDoc][meshroom-developer-documentation].  
 > All Elements (`File`, `IntParam`, `FloatParam`, `BoolParam`, `StringParam`, `ListAttribute`, `GroupAttribute`, `ChoiceParam`) can be found in the [desc.py Source Code][meshroom-desc.py].
 
-<p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Building-an-Executable"><strong>Usage »</Building an Executable></a></p>
-
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Building-an-Executable"><strong>Building an Executable »</strong></a></p>
 
 [contributors-shield]: https://img.shields.io/github/contributors/mirkosprojects/MeshroomDFM.svg?style=for-the-badge
