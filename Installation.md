@@ -49,7 +49,7 @@
   cp DeepFeatureMatching.py DeepFeatureMatchingAnalyzer.py DFMImageTree.py <your_meshroom_folder>/lib/meshroom/nodes/aliceVision/     # move the python nodes to meshroom
   ```
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Usage"><strong>Usage »</strong></a></p>
 
 [latest-release]: https://github.com/mirkosprojects/MeshroomDFM/releases/latest/
 [alicevision-requirements-url]: https://meshroom-manual.readthedocs.io/en/bibtex1/install/requirements/requirements.html
