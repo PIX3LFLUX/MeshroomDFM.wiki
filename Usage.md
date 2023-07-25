@@ -221,6 +221,8 @@ The Convolutional Neural Network, that is based on the VGG-19 architecture emplo
 |----------|:-------------|
 | imagePairs | A text file containing the IDs of images to match in a pyramid order |
 
+<p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Research-Overview"><strong>Research »</strong></a></p>
+
 <!-- SHIELDS -->
 [contributors-shield]: https://img.shields.io/github/contributors/mirkosprojects/MeshroomDFM.svg?style=for-the-badge
 [contributors-url]: https://github.com/mirkosprojects/MeshroomDFM/graphs/contributors
