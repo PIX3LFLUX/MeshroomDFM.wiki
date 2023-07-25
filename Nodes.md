@@ -146,6 +146,7 @@ The `commandLine` variable gets executed in the shell. There are two options to 
 
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Building-an-Executable"><strong>Usage »</Building an Executable></a></p>
 
+<p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Building-an-Executable"><strong>Building an Executable »</strong></a></p>
 
 [contributors-shield]: https://img.shields.io/github/contributors/mirkosprojects/MeshroomDFM.svg?style=for-the-badge
 [contributors-url]: https://github.com/mirkosprojects/MeshroomDFM/graphs/contributors
