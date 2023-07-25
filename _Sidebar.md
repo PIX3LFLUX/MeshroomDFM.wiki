@@ -1,10 +1,9 @@
 # Overview
-### [About the Project](https://github.com/mirkosprojects/MeshroomDFM#readme)
-### [Installation](https://github.com/mirkosprojects/MeshroomDFM#getting-started)
-### [Usage](https://github.com/mirkosprojects/MeshroomDFM#usage)
+### [Home](Home)
+### [Installation](Installation)
+### [Usage](Usage)
 
 # Research
-### [Home](Home)
 ### [Classical Feature Matching](Classical-Feature-Matching)
 ### [Deep Feature Matching](Deep-Feature-Matching)
 
