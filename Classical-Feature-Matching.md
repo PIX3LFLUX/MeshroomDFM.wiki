@@ -62,28 +62,29 @@ In the two middle images of an octave, the algorithm searches for extrema, by lo
 First features are filtered, by discarding features with low contrast.
 Second features are discarded, if they lay on edges.
 
-#### Determening the Orientation of a keypoint
+#### Caclulating the Orientation
 ![Histogram, divided in 10 degree bins][sift-histogram]
 
-In a defined region around the feature, the gradient orientations of each pixel are calculated and weighted with a function that is antiproportional to the pixel-distance from the feature
-   2. The results are entered into a histogram with 36 bins 10° bins
-   3. The maximum bin is the main orientation
-7. Determining the descriptor
-   1. A 16-element big grid is laid around the feature point in the direction of the orientation, where each element consists of 16 pixels
-   2. For every element in the grid, a histogram of 8 bins is calculated
-   3. The bins of all diagrams are stored in a vector of the size $16 \cdot 8 = 128$, that is called the descriptor
+In a defined region around the feature, the gradient orientations of each pixel are calculated and the results are entered into a histogram with 36 bins 10° bins, that can be seen in the image above. The maximum bin is the main orientation.
+
+#### Calculating the Descriptor
+![SIFT Descriptor][sift-descriptor]
+
+A 16-element big grid is laid around the feature point in the direction of the orientation, where each element consists of 16 pixels. For every element in the grid, a histogram of 8 bins is calculated. The bins of all diagrams are stored in a vector of the size $16 \cdot 8 = 128$, that is called the descriptor
 
 **To sum up:** Because of the octaves with different downsampled images and the smoothing with the factor $\sigma$, the features are robust against scaling. Since the descriptor is calculated relative to it's orientation, this means that the features are also robust against rotation and distortion.
 
-### Feature Matching
-The next step in the image matching pipeline is feature matching, which searches for similar descriptors in different images. Because the descriptors are represented by vectors, the similarity can be calculated with the l2-distance as shown below.
+## Nearest Neighbor Search
+**🔴TODO: Complete Nearest Neighbor Search, might belong to SIFT🔴**
+
+The next step in the image matching pipeline is feature matching, which searches for similar descriptors in different images. Because the descriptors are represented by vectors, the similarity can be calculated with the l2-distance (or euclidian distance) as shown below.
 $$l2 = \sqrt{\sum_{i=0}^n{v_i^2}}$$
 TODO: check if l2-distance is used here.
 For every descriptor in image A, the l2-distance to every descriptor in image B is calculated. Afterwards the distances are sorted from minimum to maximum distance and a ratio test is carried out.
 This test calculates the ratio between the best matching descriptors (the ones with minimal l2-distance) and the second best matching descriptors. If the ratio is above a certain threshold, the match is discarded, otherwise the features are matched.
 
 ### Geometric Transformation Estimation
-TODO: this section
+**🔴TODO: Geometric Transformation Estimation Section.🔴**
 
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Deep-Feature-Matching"><strong>Deep Feature Matching »</strong></a></p>
 
