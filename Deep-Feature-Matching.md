@@ -8,6 +8,7 @@ The following section of this wiki examines the paper "DFM: A performance baseli
 
 # Architecture
 ![Architecture of the DFM algorithm][dfm-architecture]
+
 The DFM algorithm uses a pretrained VGG-19 convolutional neural network, which consists of 16 convolutional layers and three fully connected layers. Since the aim of the feature matching algorithm is not object detection, only the first five convolutional layers are used for DFM.
 
 ## Stage 1
@@ -28,7 +29,8 @@ After finding all possible matching features, the features are filtered by carry
 
 ### Hierarchial Refinement
 ![Hierarchial refinement of feature matches][hierarchial-refinement]
-Since the features have been extracted in the lowest layer, the resolution and therefore positioning of these features is very poor. The original image has been downsampled by the factor 16 in the fifth image, therefore we need to refine these original matches.
+
+Since the features have been extracted in the lowest layer, the resolution and therefore positioning of these features is very poor. The original image has been downsampled by the factor 16 in layer 5, therefore we need to refine these original matches.
 In order to do that, for every feature point, the area in the layer above is selected, that influences that feature point. Since the image is downsampled by 2x2 max pooling layers, this area is always 4 pixels.
 
 In this area, DNNS is carried out again.
@@ -66,17 +68,21 @@ To test the matching performance of the DFM-Algorithm against classical feature 
 The testing of the algorithms has been performed with a modified version of the [Image Matching Evaluation][ime-url] repository, where two benchmarks for the performance of an algorithm are proposed.
 
 ## Initial Test
+**🔴TODO: Write description of testing methods here.🔴**
+
 
 ### Mean Matching Accuracy (MMA)
 ![Mean Matching Accuracy of different algorithms on the HPatches dataset][mma]
+
 MMA is calculated, by first projecting the positions of the features from image A onto the image B, using the ground-truth homography, that comes with the HPatches dataset. 
 Afterwards, the distance between the features from image B and the projected features from image A can be calculated in pixel-distance.
 To plot the results, the parameter threshold is created, where features with a distance below the threshold are evaluated with an accuracy of 100% and features below or at the threshold with an accuracy of 0%. Calculating the mean value for all matches results in the MMA-plots shown above.
 
-In the initial test with the hpatches dataset, the MMA of the dfm-algorithm is better for every pixel threshold.
+In the initial test with the hpatches dataset, the MMA of the DFM-algorithm is better for every pixel threshold.
 
 ### Homography Estimation Accuracy (HEA)
 ![Homography Estimation Accuracy of different algorithms on the HPatches dataset][hea]
+
 Only using MMA as a performance measurement isn't enough, since an algorithm that only produces a few, poorly distributed matches would still produce very good results. Such an algorithm however would not be viable for geometric estimation.
 This is the reason, why it is very common, to provide a table with the number of matches along with the plots.
 Another way to measure matching performance is by using the Homography Estimation Accuracy.
@@ -85,20 +91,41 @@ To calculate HEA, a geometric transformation between image A and image B is calc
 As in MMA, a threshold is defined for plotting and the accuracy is 100%, if the distance lays is that threshold and otherwise 0.
 Lastly, the results of all images are averaged and plotted in the image above.
 
-The HEA results show, that dfm still produces the best results for illumination changes at every threshold, however in the viewpoint changes, specifically at lower thresholds, most classical algorithms produce better results. At the 10px threshold, dfm catches up to SIFT and even surpasses KAZE. This suggests, that the dfm-algorithm is most useful for illumination changes and can be used for viewpoint changes, however with a larger pixel-distance to the ground-truth as SIFT or AKAZE.
+The HEA results show, that DFM still produces the best results for illumination changes at every threshold, however in the viewpoint changes, specifically at lower thresholds, most classical algorithms produce better results. At the 10px threshold, DFM catches up to SIFT and even surpasses KAZE. This suggests, that the DFM-algorithm is most useful for illumination changes and can be used for viewpoint changes, however with a larger pixel-distance to the ground-truth as SIFT or AKAZE.
 
 ## Testing Noisy Images
+In order to test the matching performance of the algorithms on noisy images, the [skimage][skimage] package was used to add artificial noise to the dataset.
+Specifically speckle and salt & pepper noise was used to simulate noise in real world applications.
+The two images below show the MMA and HEA results of the algorithms, where the straight line represents the original images, the dotted line represents images with speckle noise and the dashed line represents the images with salt & pepper noise.
+
 ### Mean Matching Accuracy
 ![Mean Matching Accuracy of different algorithms using noisy images][mma-all]
+* Mean Matching Accuracy test with noisy images. The dotted line represents speckle noise, the dashed line represents salt & pepper noise
+
+As seen in the initial testing, DFM has a better Mean Matching Accuracy than the other algorithms, however it can be observed, that MMA drops a bit for speckle noise and significantly for salt and pepper noise.
+KAZE and AKAZE almost maintain MMA for both noise types, while SIFT, SURF and ORB show drops in MMA, for at least one noise type.
+
+This suggests, that KAZE and AKAZE are generally more robust against noise, where DFM is not as robust, but still outperforms the other algorithms due to it's significantly better results in optimal conditions.
 
 ### Homography Estimation Accuracy
 ![Homography Estimation Accuracy of different algorithms using noisy images][hea-all]
+* Homography Estimation Accuracy test with noisy images. The dotted line represents speckle noise, the dashed line represents salt & pepper noise
 
-In order to test the matching performance of the algorithms on noisy images, the [skimage][skimage] package was used to add artificial noise to the dataset.
-Specifically speckle and salt & pepper noise was used to simulate noise in real world applications.
-The two images above show the MMA and HEA results of the algorithms, where the straight line represents the original images, the dotted line represents images with speckle noise and the dashed line represents the images with salt & pepper noise.
+As seen in MMA, the HEA of DFM drops a bit for speckle noise and more significantly for salt & pepper noise.
+In illumination changes, DFM can outperform the other algorithms at speckle noise and falls behind at salt & pepper noise, however the viewpoint changes show, that DFM is significantly worse than almost all other algorithms for both noise types.  
+As seen in the MMA tests, KAZE and AKAZE almost maintain their performance for every noise type. 
+What's interesting is that the big drop in MMA that has been seen for the SIFT and SURF algorithms for both noise types doesn't seem to transfer to HEA. Here they can almost maintain their performance, regardless of noise type.
 
-As seen in the initial test, dfm has a better MMA, but falls behind in HEA.
+## Conclusion
+The Mean Matching Accuracy of the DFM-algorithm is very promising and lays significantly above all other tested algorithms. This result is maintained, even when artificial noise is added to the testing images.  
+However Homography Estimation Accuracy, specifically for viewpoint changes shows a different picture, where DFM is outperformed by SIFT, SURF and KAZE. Adding artificial noise to the image decreases DFMs performance further, leading to the AKAZE algorithm being able to catch up.
+
+The difference in MMA and HEA performance of DFM suggests, that DFM largely finds good matches, that are concentrated in an area of an image. Since the matches are good, MMA is good, however if the matches are poorly distributed, HEA can't be accurate.  
+Another possible explanation can be found in the fact, that DFM seems to catch up to the other algorithms for larger thresholds. This suggests, that some matches aren't good but get still propagated to the first layer. If there are too many bad matches, the geometric transformation used to measure HEA is off, resulting in a bad HEA for lower thresholds and a better HEA for higher thresholds.
+
+In succession to producing these results, it had to be evaluated, if the algorithm should be used to further research photogrammetry with or if another Deep Feature Matching algorithm would be better suited.  
+Since the viewpoint angles of the test images weren't given, and the noise of the later used camera sensors was not known either, an objective evaluation of the results compared to the real world application cannot really be made. In order to further evaluate the DFM-algorithm, it was decided to implement it into Meshroom and then compare the end-to-end results against the algorithms from the test.  
+Since the research into implementing DFM into Meshroom would also help with implementing other algorithms in case of failure, this was the next logical step into the research of Deep Feature Matching Algorithms. 
 
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Meshroom-Overview"><strong>Meshroom »</strong></a></p>
 
