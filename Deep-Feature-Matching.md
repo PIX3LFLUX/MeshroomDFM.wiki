@@ -116,7 +116,7 @@ In illumination changes, DFM can outperform the other algorithms at speckle nois
 As seen in the MMA tests, KAZE and AKAZE almost maintain their performance for every noise type. 
 What's interesting is that the big drop in MMA that has been seen for the SIFT and SURF algorithms for both noise types doesn't seem to transfer to HEA. Here they can almost maintain their performance, regardless of noise type.
 
-## Conclusion
+# Conclusion
 The Mean Matching Accuracy of the DFM-algorithm is very promising and lays significantly above all other tested algorithms. This result is maintained, even when artificial noise is added to the testing images.  
 However Homography Estimation Accuracy, specifically for viewpoint changes shows a different picture, where DFM is outperformed by SIFT, SURF and KAZE. Adding artificial noise to the image decreases DFMs performance further, leading to the AKAZE algorithm being able to catch up.
 
@@ -125,9 +125,14 @@ Another possible explanation can be found in the fact, that DFM seems to catch u
 
 In succession to producing these results, it had to be evaluated, if the algorithm should be used to further research photogrammetry with or if another Deep Feature Matching algorithm would be better suited.  
 Since the viewpoint angles of the test images weren't given, and the noise of the later used camera sensors was not known either, an objective evaluation of the results compared to the real world application cannot really be made. In order to further evaluate the DFM-algorithm, it was decided to implement it into Meshroom and then compare the end-to-end results against the algorithms from the test.  
-Since the research into implementing DFM into Meshroom would also help with implementing other algorithms in case of failure, this was the next logical step into the research of Deep Feature Matching Algorithms. 
+Since the research into implementing DFM into Meshroom would also help with implementing other algorithms in case of failure, this was the next logical step into the research of Deep Feature Matching Algorithms. The next section will take you to the Developer Documentation for implementing new Nodes in Meshroom.
 
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Meshroom-Overview"><strong>Meshroom »</strong></a></p>
+
+# Conclusion of this project
+Continue with the following section for conclusions about the research into Deep Feature Matching.
+
+<p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Conclusion"><strong>Conclusion »</strong></a></p>
 
 [dfm-architecture]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/dfm_architecture.png
 [hierarchial-refinement]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hierarchial_refinement.png
