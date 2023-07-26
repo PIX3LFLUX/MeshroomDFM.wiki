@@ -1,8 +1,3 @@
-Photogrammetry is a highly researched topic. As part of the image processing algorithms, it has many applications, such as the creation of 3D-Scans.
-Part of the currently used algorithms date back many years, where only incremental improvements have been made in many of them.
-
-In order to analyze ways to improve these highly optimized and researched algorithms, this Wiki will first take a look at the classical Image Matching / Photogrammetry Pipeline and later propose research and evaluation of newer Deep Feature Matching algorithms.
-
 # Image Matching Pipeline
 The Image Matching Pipeline is the part of the Photogrammetry program, that searches for the relative position of images to each other. This pipeline consists of multiple independent algorithms, each of which can be exchanged or differently parameterized.
 Photogrammetry programs such as AliceVision Meshroom can use additional algorithms, which together with the Image Matching Pipeline results in the Photogrammetry Pipeline.
