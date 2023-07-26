@@ -4,6 +4,7 @@ Photogrammetry programs such as AliceVision Meshroom can use additional algorith
 Let's first take a look at the classical Image Matching Pipeline
 
 ## Image Matching Pipeline
+![Classical Image Matching Pipeline][classical-pipeline]
 The Image Matching Pipeline is split into four steps as displayed in Image 1; Feature Detection / Feature Extraction, Feature Description, Feature Matching, Geometric Transformation Estimation.
 The concept lies in the detection of corners and edges, which can be used as feature points.
 
@@ -64,6 +65,7 @@ TODO: this section
 
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Deep-Feature-Matching"><strong>Deep Feature Matching »</strong></a></p>
 
+[classical-pipeline]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/classical_pipeline.png
 
     
 
