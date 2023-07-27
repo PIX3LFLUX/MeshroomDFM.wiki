@@ -32,15 +32,7 @@ Since the intensity change is almost constant along the whole edge, corners are 
 Todays most used algorithm for feature detection and extraction is the Scale Invariant Feature Transform (SIFT), which was initially proposed by David G. Lowe in XX.XX.XXX.
 It produces 128-element sized vectors, called descriptors, for every keypoint, that encode information about a keypoints local region and orientation. The following section will give a quick introduction to the methodology behind SIFT in order to reference similarities with the later proposed Deep Feature Matching Algorithm. 
 
-### Requirements for the algorithm
-In order for the algorithm to be used effectively in Photogrammetry, the following key-performance-indicators have to be met:
-* Scale Independent
-* Robust against image noise
-* **🔴TODO: All KPIs🔴**
-
-### Description of the SIFT algorithm
-
-#### Generating the Scale Space
+### Generating the Scale Space
 ![SIFT Pyramid][sift-pyramid]
 
 First a scale space is created as depicted in the image above.
@@ -52,22 +44,22 @@ First a scale space is created as depicted in the image above.
 6. The steps i-v are repeated, so that a pyramid of multiple octaves is created
 7. The Difference of Gaussian (DoG) pyramid can now be calculated, by subtracting the neighboring images in an octave (see image X right)
 
-#### Searching for extrema
+### Searching for extrema
 ![SIFT Extrema][sift-extrema]
 
 In the two middle images of an octave, the algorithm searches for extrema, by looking at each pixel and determining if it has the maximum or minimum value of it's neighboring 8 pixels and it's respective 9 neighboring pixels of the upper and lower layer. This step is repeated in every octave.
 **🔴The extrema in the upper octaves are given in downscaled pixel-coordinates, they have to be upscaled to the original pixel-coordinates🔴**
 
-#### Filtering the keypoints
+### Filtering the keypoints
 First features are filtered, by discarding features with low contrast.
 Second features are discarded, if they lay on edges.
 
-#### Caclulating the Orientation
+### Caclulating the Orientation
 ![Histogram, divided in 10 degree bins][sift-histogram]
 
 In a defined region around the feature, the gradient orientations of each pixel are calculated and the results are entered into a histogram with 36 bins 10° bins, that can be seen in the image above. The maximum bin is the main orientation.
 
-#### Calculating the Descriptor
+### Calculating the Descriptor
 ![SIFT Descriptor][sift-descriptor]
 
 A 16-element big grid is laid around the feature point in the direction of the orientation, where each element consists of 16 pixels. For every element in the grid, a histogram of 8 bins is calculated. The bins of all diagrams are stored in a vector of the size $16 \cdot 8 = 128$, that is called the descriptor
@@ -83,7 +75,7 @@ TODO: check if l2-distance is used here.
 For every descriptor in image A, the l2-distance to every descriptor in image B is calculated. Afterwards the distances are sorted from minimum to maximum distance and a ratio test is carried out.
 This test calculates the ratio between the best matching descriptors (the ones with minimal l2-distance) and the second best matching descriptors. If the ratio is above a certain threshold, the match is discarded, otherwise the features are matched.
 
-### Geometric Transformation Estimation
+## Geometric Transformation Estimation
 **🔴TODO: Geometric Transformation Estimation Section.🔴**
 
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Deep-Feature-Matching"><strong>Deep Feature Matching »</strong></a></p>
