@@ -4,6 +4,8 @@ Another possible failure point of the classical pipeline lies in the architectur
 In recent years, a new concept of Deep Feature Matching has been proposed and researched, where the superior semantic capabilities of the deeper layers in convolutional neural networks are used to make matches more robust against factors such as noise and exposure variation and the lower layers are used to refine the features in pixel-coordinates.
 The Deep Feature Matching algorithm proposes an all-in-one solution, where feature extraction and feature matching are merged into one step, therefore reducing the number of factors, where errors can occur.
 
+**🔴TODO: Add general description, of why CNNs promise better performance🔴**
+
 The following section of this wiki examines the paper "DFM: A performance baseline for Deep Feature Matching" in order to determine, if it is viable for the proposed application. Some experiments with noisy images and different algorithms will be carried out.
 
 # Architecture
