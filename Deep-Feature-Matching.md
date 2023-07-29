@@ -65,7 +65,7 @@ The algorithm can be run in one of the two following configurations.
 # Testing the Algorithm
 To test the matching performance of the DFM-Algorithm against classical feature extraction algorithms like SIFT, SURF or AKAZE, the [HPatches][hpatches] dataset has been used. It consists of groups of images with different illuminations and viewing angles, as well as the homographies, that map the positions of the images against each other. 
 
-The testing of the algorithms has been performed with a modified version of the [Image Matching Evaluation][ime-url] repository, where two benchmarks for the performance of an algorithm are proposed.
+The testing of the algorithms has been performed with the [Image Matching Evaluation][ime-url] repository. This is a modified version of the original IME repository, where different thresholds can be tested, additional programs for plotting results and augmenting noisy images have been added.
 
 ## Initial Test
 **🔴TODO: Write description of testing methods here.🔴**
@@ -137,7 +137,7 @@ Continue with the following section for conclusions about the research into Deep
 [dfm-architecture]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/dfm_architecture.png
 [hierarchial-refinement]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hierarchial_refinement.png
 [hpatches]: https://github.com/hpatches/hpatches-dataset
-[ime-url]: https://github.com/ufukefe/IME
+[ime-url]: https://github.com/mirkosprojects/IME
 [skimage]: https://scikit-image.org/
 [mma]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/mma.png
 [hea]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea.png
