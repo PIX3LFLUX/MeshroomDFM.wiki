@@ -15,17 +15,42 @@ The DFM algorithm uses a pretrained VGG-19 convolutional neural network, which c
 
 ### Generating the Feature Maps
 First the images A and B, that should be matched are propagated through the network and the feature maps at each layer are extracted. We call the feature maps $F_A^L$ and $F_B^L$, where L stands for the corresponding layer of the feature map.
-Each of the feature maps consists of multiple 2D-matrices (images), that correspond to the activations of the input image at a specific layer.
+A Feature Map is a 3D-Tensor $F \in \mathbb{R}^{h \times w \times n}$, where $h \times w$ is the spatial resolution of the feature maps and n is the number of channels. **🔴Link: https://openaccess.thecvf.com/content_CVPR_2019/html/Dusmanu_D2-Net_A_Trainable_CNN_for_Joint_Description_and_Detection_of_CVPR_2019_paper.html🔴**
+
+A Descriptor d can now be found for all spatial coordinates x and y, by stacking the values of all channels n in a vector.
+
+$$
+d_{xy} = 
+\begin{pmatrix}
+F(x,y,1) \\
+F(x,y,2) \\
+F(x,y,3) \\
+\vdots \\
+F(x,y,n)
+\end{pmatrix}
+$$
+
+A set of all descriptors from image A in layer L are written as $D_A^L$.
+
+This means, the descriptors in DFM are dependent on the Layer Depth, as seen in the architecture of the VGG-19 network.
 
 ### Dense Nearest Neighbor Search (DNNS)
-Next a Dense Nearest Neighbor Search (DNNS) is carried out in the deepest (5th) layer of the network. Here, potential matches are found, by calculating the l2-distance between feature points from image A and feature points from image B as follows.
-1. Take a feature point from image A.
-2. Calculate the l2-distance between this feature point and every feature point in image B.
-3. Keep the feature points with the lowest l2-distance (best match) and the second lowest l2-distance (2nd best match).
-4. Repeat steps 1-3 for every feature point in image A.
+Next a Dense Nearest Neighbor Search (DNNS) is carried out in the deepest (5th) layer of the network. Here, potential matches are found by calculating the l2-distance (or euclidean-distance) between all descriptors of image A and B. The distance between two descriptors $d_{xy}^A$ and $d_{xy}^B$ can be calculated by the square root of the quadratic difference of each element;
+
+$$
+l2 = \sqrt{\sum_{j=1}^n{(d_{xyj}^A - d_{xyj}^B)^2}}
+$$
+
+Descriptors with the lowest l2-distance are saved as matches $l2_1$ and descriptors with the second lowest l2-distance are saved as second-best matches $l2_2$.
+
 
 ### Ratio Test
-After finding all possible matching features, the features are filtered by carrying out a ratio test between the best and second best matches. If the ratio between best match and second best match is below a certain threshold, the match is kept, otherwise it's discarded.
+After finding all possible matches, they are filtered by carrying out a ratio test between the best and second-best matches. If the ratio between best match and second best match is below a certain threshold $rt$, the match is kept, otherwise it's discarded.
+
+$$ \frac{l2_1}{l2_2} < rt $$
+
+For DFM, the ratio threshold differs for every layer, ordered by first layer to last layer, the ratio thresholds are 0.9, 0.9, 0.9, 0.9, 0.95, 1.0.  
+For classical algorithms, a ratio threshold of $rt=0.7$ is usually chosen. **🔴TODO: Check rt value🔴**
 
 ### Hierarchial Refinement
 ![Hierarchial refinement of feature matches][hierarchial-refinement]
@@ -61,6 +86,14 @@ The Stage 1 can now be used with the warped Image B', which according to the AUT
 The algorithm can be run in one of the two following configurations.
 * **Stage 0 & Stage 1:** Promises better performance for images, that are very distorted or twisted.
 * **Stage 1:** Is generally faster and yields similar performance for images, that are good aligned.
+
+## Expectation of performance with noisy images
+The architecture is expected to have the two following effects when used on noisy images.
+
+1. Because of the downsampling using MaxPooling layers, the matches found in the fifth layer are expected to remain robust. Downsampling usually eliminates image noise, therefore the matches found in the deep layers are expected to remain constant.
+2. During the Hierarchial Refinement, matches are better localized, however in the shallow layers of the network, the images are not yet downsampled a lot and therefore more susceptible to image noise.
+
+It is therefore expected, that robust matches are still found on noisy images, however the localization of these images could be affected by image noise. To test this theory, the algorithm was tested against classical algorithms in the following section.
 
 # Testing the Algorithm
 To test the matching performance of the DFM-Algorithm against classical feature extraction algorithms like SIFT, SURF or AKAZE, the [HPatches][hpatches] dataset has been used. It consists of groups of images with different illuminations and viewing angles, as well as the homographies, that map the positions of the images against each other. 
