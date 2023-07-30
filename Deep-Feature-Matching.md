@@ -190,7 +190,11 @@ The two images below show the MMA and HEA results of the algorithms, where the s
 ![Mean Matching Accuracy of different algorithms using original images and images with salt & pepper noise][mma-sp]
 * Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with salt & pepper noise
 
-**🔴TODO: Analyze results🔴**
+As in the initial testing, DFM has a better Mean Matching Accuracy than the classical algorithms.
+SIFT and SURF show a major decrease in MMA, especially for gaussian noise, while KAZE and AKAZE almost maintain their MMA for speckle and salt & pepper noise and only show a slight decrease for gaussian noise. ORB is the overall worst algorithm and also decreases in MMA for all noise types, however not as much as SIFT and SURF for gaussian noise.
+
+DFM again shows a bigger decrease for viewpoint changes compared to illumination changes.
+Another observation that can be made for DFM, is that the MMA for noisy images seems to catch up to the MMA of the original images for higher pixel thresholds. This seems to suggest, that the localization of matches isn't good, however the matches found in the deeper layers seem to stay robust. This would prove the hypothesis made in the analyzation of the DFM-architecture.
 
 ### Homography Estimation Accuracy
 
@@ -206,12 +210,15 @@ The two images below show the MMA and HEA results of the algorithms, where the s
 ![Homography Estimation Accuracy of different algorithms using original images and images with salt & pepper noise][hea-sp]
 * Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with salt & pepper noise
 
-**🔴TODO: Analyze results🔴**
+DFM is still the best performing algorithm in HEA, when considering illumination changes, regardless of noise type. However the performance for viewpoint changes drops significantly. For gaussian noise, DFM drops below every algorithm except ORB, however it shows the steepest curve, suggesting it could catch up to the other algorithms for higher pixel thresholds.
+For speckle and salt & pepper noise, DFM doesn't perform quite as bad and lies about in the middle of the other algorithms.
+
+Interestingly, HEA for SIFT and SURF drops less for viewpoint changes, compared to illumination changes when noise is added to the images. AKAZE and KAZE again show only slight drops in HEA for noisy images, regardeless of noise type or if illumination or viewpoint changes are evaluated. However they both perform worse than SIFT due to their worse "starting position" at the original images.
 
 
 # Conclusion
 The Mean Matching Accuracy of the DFM-algorithm is very promising and lays significantly above all other tested algorithms. This result is maintained, even when artificial noise is added to the testing images.  
-However Homography Estimation Accuracy, specifically for viewpoint changes shows a different picture, where DFM is outperformed by SIFT, SURF and KAZE. Adding artificial noise to the image decreases DFMs performance further, leading to the AKAZE algorithm being able to catch up.
+However Homography Estimation Accuracy, specifically for viewpoint changes shows a different picture, where DFM is outperformed by SIFT, SURF and KAZE. Adding artificial noise to the image decreases DFMs performance further, leading to AKAZE also outperforming DFM.
 
 The difference in MMA and HEA performance of DFM suggests, that DFM largely finds good matches, that are concentrated in an area of an image. Since the matches are good, MMA is good, however if the matches are poorly distributed, HEA can't be accurate.  
 Another possible explanation can be found in the fact, that DFM seems to catch up to the other algorithms for larger thresholds. This suggests, that some matches aren't good but get still propagated to the first layer. If there are too many bad matches, the geometric transformation used to measure HEA is off, resulting in a bad HEA for lower thresholds and a better HEA for higher thresholds.
