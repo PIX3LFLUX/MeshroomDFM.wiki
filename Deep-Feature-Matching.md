@@ -187,7 +187,7 @@ The two images below show the MMA and HEA results of the algorithms, where the s
 * Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with speckle noise
 
 #### Salt & Pepper Noise
-![Mean Matching Accuracy of different algorithms using original images and images with salt & pepper noise][mma-gauss]
+![Mean Matching Accuracy of different algorithms using original images and images with salt & pepper noise][mma-sp]
 * Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with salt & pepper noise
 
 **🔴TODO: Analyze results🔴**
@@ -203,7 +203,7 @@ The two images below show the MMA and HEA results of the algorithms, where the s
 * Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with speckle noise
 
 #### Salt & Pepper Noise
-![Homography Estimation Accuracy of different algorithms using original images and images with salt & pepper noise][hea-gauss]
+![Homography Estimation Accuracy of different algorithms using original images and images with salt & pepper noise][hea-sp]
 * Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with salt & pepper noise
 
 **🔴TODO: Analyze results🔴**
