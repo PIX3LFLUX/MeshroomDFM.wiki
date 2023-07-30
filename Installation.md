@@ -1,8 +1,5 @@
-
-* You can install the precompiled binaries for linux in the <a href="#installation">Installation</a> step
-* If you wish to build the binaries yourself, follow <a href="#building-from-source">Building from Source</a>
-
 ### Installation
+Download the precompiled binaries.
  
 | Operating System | Installation | Requirements |
 |----------|---------|---------|
@@ -10,6 +7,7 @@
 | Windows | <a href="#building-from-source">Building from Source</a> | [Meshroom Requirements][alicevision-requirements-url] |
 
 ### Building from Source
+Building the binaries yourself.
 
 * Download the project
   ```sh
