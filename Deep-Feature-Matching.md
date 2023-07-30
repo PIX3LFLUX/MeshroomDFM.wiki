@@ -229,10 +229,6 @@ Since the research into implementing DFM into Meshroom would also help with impl
 
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Meshroom-Overview"><strong>Meshroom »</strong></a></p>
 
-# Conclusion of this project
-Continue with the following section for conclusions about the research into Deep Feature Matching.
-
-<p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Research-Conclusion"><strong>Research Conclusion »</strong></a></p>
 
 [dfm-architecture]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/dfm_architecture.png
 [hierarchical-refinement]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hierarchial_refinement.png
