@@ -38,6 +38,8 @@ Pyinstaller will create the following files and directories:
 
 After the build is completed, you can place the executable in the `aliceVision/bin` directory and the Node in the `lib/meshroom/nodes/aliceVision` as described in <a href="#relevant-meshroom-directories">Relevant Meshroom Directories</a>.
 
+<p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Conclusion"><strong>Project Conclusion »</strong></a></p>
+
 
 [contributors-shield]: https://img.shields.io/github/contributors/mirkosprojects/MeshroomDFM.svg?style=for-the-badge
 [contributors-url]: https://github.com/mirkosprojects/MeshroomDFM/graphs/contributors
