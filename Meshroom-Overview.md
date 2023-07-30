@@ -3,12 +3,12 @@ Meshroom is a Graphical User Interface (GUI) for the photogrammetry program Alic
 Part of this project, was to deploy a Feature Matching Algorithm into a real-world use case, specifically 3D-Scanning. In order to achieve this, the photogrammetry program Meshroom was used and the following part of the Wiki will serve as developer documentation for future research and development.
 
 ### Additional Meshroom Developer Documentation
-  * [Official Documentation](https://meshroom-manual.readthedocs.io/en/latest/feature-documentation/core/nodes.html)
-  * [DevDoc](https://github.com/natowi/meshroom_external_plugins/wiki/2-DevDoc)
+  * [Official Documentation][meshroom-documentation]
+  * [DevDoc][meshroom-devdoc]
 
 ## Meshroom User Interface
 
-![meshroom_program](https://github.com/mirkosprojects/MeshroomDFM/assets/79911312/05542e82-0919-48a2-b3c4-fc438ba33048)
+![meshroom_program][meshroom-gui]
 
 The above image displays the Meshroom User Interface. It is split into the _Images_, _Image Viewer_, _3D Viewer_ and _Graph Editor_ Sections.\
 Images can be imported by dragging and dropping them into the Images Section.\
@@ -16,3 +16,7 @@ In the Graph Editor section, the current pipeline is displayed. It can be edited
 The 3D Viewer section can display different outputs of the pipeline, such as the Point Cloud or Meshing.
 
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Nodes"><strong>Nodes »</strong></a></p>
+
+[meshroom-documentation]: https://meshroom-manual.readthedocs.io/en/latest/feature-documentation/core/nodes.html
+[meshroom-devdoc]: https://github.com/natowi/meshroom_external_plugins/wiki/2-DevDoc
+[meshroom-gui]: https://github.com/mirkosprojects/MeshroomDFM/assets/79911312/05542e82-0919-48a2-b3c4-fc438ba33048
