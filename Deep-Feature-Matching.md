@@ -112,14 +112,12 @@ It is therefore expected, that robust matches are still found on noisy images, h
 # Testing the Algorithm
 To test the matching performance of the DFM-Algorithm against classical feature extraction algorithms like SIFT, SURF or AKAZE, the [HPatches][hpatches] dataset has been used. It consists of groups of images with different illuminations and viewing angles, as well as the homographies, that map the positions of the images against each other. 
 
-The testing of the algorithms has been performed with the [Image Matching Evaluation][ime-url] repository. This is a modified version of the original IME repository, where different thresholds can be tested and additional programs for plotting results and augmenting noisy images have been added.
+The testing of the algorithms has been performed with the [Image Matching Evaluation][ime-url] repository. This is a modified version of the original IME repository, where different ratio thresholds can be tested and additional programs for plotting results and augmenting noisy images have been added.
 
 > [!NOTE]  
-> If you wish to reproduce the results from the following section, clone the adjusted IME repository and follow the instructions in the reamde.
+> If you wish to reproduce the results from the following section, clone the adjusted IME repository and follow the instructions in the README.
 
 ## Initial Test
-**🔴TODO: Write description of testing methods here.🔴**
-
 
 ### Mean Matching Accuracy (MMA)
 ![Mean Matching Accuracy of different algorithms on the HPatches dataset][mma]
@@ -128,7 +126,20 @@ MMA is calculated, by first projecting the positions of the features from image 
 Afterwards, the distance between the features from image B and the projected features from image A can be calculated in pixel-distance.
 To plot the results, the parameter threshold is created, where features with a distance below the threshold are evaluated with an accuracy of 100% and features below or at the threshold with an accuracy of 0%. Calculating the mean value for all matches results in the MMA-plots shown above.
 
-In the initial test with the hpatches dataset, the MMA of the DFM-algorithm is better for every pixel threshold.
+In the initial test with the HPatches dataset, the MMA of the DFM-algorithm is better for every pixel threshold, as can be seen in the image above.
+The number of features and matches are displayed in the table below, where DFM also produces better results than the classical algorithms.
+
+> [!NOTE]  
+> For DFM, every feature is automatically a match, since the Dense Nearest Neighbor Search is executed directly in the algorithm, while with the classical algorithms, the Nearest Neighbor Search is a separate step.
+
+| Algorithm | #Features | #Matches |
+|--------|--------|--------|
+| AKAZE | **🔴TODO** | **🔴TODO** |
+| DFM | **🔴TODO** | **🔴TODO** |
+| KAZE | **🔴TODO** | **🔴TODO** |
+| ORB | **🔴TODO** | **🔴TODO** |
+| SIFT | **🔴TODO** | **🔴TODO** |
+| SURF | **🔴TODO** | **🔴TODO** |
 
 ### Homography Estimation Accuracy (HEA)
 ![Homography Estimation Accuracy of different algorithms on the HPatches dataset][hea]
@@ -137,34 +148,66 @@ Only using MMA as a performance measurement isn't enough, since an algorithm tha
 This is the reason, why it is very common, to provide a table with the number of matches along with the plots.
 Another way to measure matching performance is by using the Homography Estimation Accuracy.
 
-To calculate HEA, a geometric transformation between image A and image B is calculated from the matched features. Afterwards, the four edges of the image A can be projected onto the image B and the mean pixel-distance between the edges can be calculated.
-As in MMA, a threshold is defined for plotting and the accuracy is 100%, if the distance lays is that threshold and otherwise 0.
+To calculate HEA, a geometric transformation between image A and image B is calculated from the matched features, which we call _estimated homography_. Afterwards, image A is geometrically transformed by using the _estimated homography_, as well as the _ground-truth homography_, resulting in images $A_{estimated}$ and $A_{ground-truth}$.
+This allows us to calculate the mean pixel-distance between the four corners of $A_{estimated}$ and $A_{ground-truth}$.
+As in MMA, a pixel threshold is defined for plotting and the accuracy is 100%, if the distance lays below that threshold and otherwise 0%.
 Lastly, the results of all images are averaged and plotted in the image above.
 
-The HEA results show, that DFM still produces the best results for illumination changes at every threshold, however in the viewpoint changes, specifically at lower thresholds, most classical algorithms produce better results. At the 10px threshold, DFM catches up to SIFT and even surpasses KAZE. This suggests, that the DFM-algorithm is most useful for illumination changes and can be used for viewpoint changes, however with a larger pixel-distance to the ground-truth as SIFT or AKAZE.
+The HEA results show, that DFM still produces the best results for illumination changes at every threshold, however in the viewpoint changes, specifically at lower thresholds, most classical algorithms produce better results. At the 10px threshold, DFM catches up to SIFT and even surpasses KAZE. This suggests, that the DFM-algorithm is most useful for illumination changes and can be used for viewpoint changes, however with a larger localization error than SIFT or AKAZE.
+
+| Algorithm | #Features | #Inliers |
+|--------|--------|--------|
+| AKAZE | **🔴TODO** | **🔴TODO** |
+| DFM | **🔴TODO** | **🔴TODO** |
+| KAZE | **🔴TODO** | **🔴TODO** |
+| ORB | **🔴TODO** | **🔴TODO** |
+| SIFT | **🔴TODO** | **🔴TODO** |
+| SURF | **🔴TODO** | **🔴TODO** |
 
 ## Testing Noisy Images
 In order to test the matching performance of the algorithms on noisy images, the [skimage][skimage] package was used to add artificial noise to the dataset.
-Specifically speckle and salt & pepper noise was used to simulate noise in real world applications.
+Sensor noise can be estimated, by adding gaussian noise to the original images. Other noise types, such as salt & pepper and speckle where also tested. The parameters used for generating the noise can be seen below.
+
+| Noise Type | Parameters |
+|--------|--------|
+| gaussian | mean: 0, variance: 0.01 |
+| speckle | mean: 0, variance: 0.01 |
+| salt & pepper | amount: ? |
+
 The two images below show the MMA and HEA results of the algorithms, where the straight line represents the original images, the dotted line represents images with speckle noise and the dashed line represents the images with salt & pepper noise.
 
 ### Mean Matching Accuracy
-![Mean Matching Accuracy of different algorithms using noisy images][mma-all]
-* Mean Matching Accuracy test with noisy images. The dotted line represents speckle noise, the dashed line represents salt & pepper noise
 
-As seen in the initial testing, DFM has a better Mean Matching Accuracy than the other algorithms, however it can be observed, that MMA drops a bit for speckle noise and significantly for salt and pepper noise.
-KAZE and AKAZE almost maintain MMA for both noise types, while SIFT, SURF and ORB show drops in MMA, for at least one noise type.
+#### Gaussian Noise
+![Mean Matching Accuracy of different algorithms using original images and images with gaussian noise][mma-gauss]
+* Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with gaussian noise
 
-This suggests, that KAZE and AKAZE are generally more robust against noise, where DFM is not as robust, but still outperforms the other algorithms due to it's significantly better results in optimal conditions.
+#### Speckle Noise
+![Mean Matching Accuracy of different algorithms using original images and images with speckle noise][mma-speckle]
+* Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with speckle noise
+
+#### Salt & Pepper Noise
+![Mean Matching Accuracy of different algorithms using original images and images with salt & pepper noise][mma-gauss]
+* Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with salt & pepper noise
+
+**🔴TODO: Analyze results🔴**
 
 ### Homography Estimation Accuracy
-![Homography Estimation Accuracy of different algorithms using noisy images][hea-all]
-* Homography Estimation Accuracy test with noisy images. The dotted line represents speckle noise, the dashed line represents salt & pepper noise
 
-As seen in MMA, the HEA of DFM drops a bit for speckle noise and more significantly for salt & pepper noise.
-In illumination changes, DFM can outperform the other algorithms at speckle noise and falls behind at salt & pepper noise, however the viewpoint changes show, that DFM is significantly worse than almost all other algorithms for both noise types.  
-As seen in the MMA tests, KAZE and AKAZE almost maintain their performance for every noise type. 
-What's interesting is that the big drop in MMA that has been seen for the SIFT and SURF algorithms for both noise types doesn't seem to transfer to HEA. Here they can almost maintain their performance, regardless of noise type.
+#### Gaussian Noise
+![Homography Estimation Accuracy of different algorithms using original images and images with gaussian noise][hea-gauss]
+* Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with gaussian noise
+
+#### Speckle Noise
+![Homography Estimation Accuracy of different algorithms using original images and images with speckle noise][hea-speckle]
+* Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with speckle noise
+
+#### Salt & Pepper Noise
+![Homography Estimation Accuracy of different algorithms using original images and images with salt & pepper noise][hea-gauss]
+* Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with salt & pepper noise
+
+**🔴TODO: Analyze results🔴**
+
 
 # Conclusion
 The Mean Matching Accuracy of the DFM-algorithm is very promising and lays significantly above all other tested algorithms. This result is maintained, even when artificial noise is added to the testing images.  
@@ -197,6 +240,8 @@ Continue with the following section for conclusions about the research into Deep
 [hea-sp]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea_sp.png
 [mma-speckle]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/mma_speckle.png
 [hea-speckle]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea_speckle.png
+[mma-gauss]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/mma_gauss.png
+[hea-gauss]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea_gauss.png
 [mma-all]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/mma_all.png
 [hea-all]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea_all.png
 [vgg-19]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/vgg_19.png
