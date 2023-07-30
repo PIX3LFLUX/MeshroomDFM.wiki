@@ -1,46 +1,58 @@
 The Classical Feature Matching Pipeline has certain problems with high image noise and images, where the exposure varies drastically.
-Another possible failure point of the classical pipeline lies in the architecture of the pipeline itself, where certain independent algorithms are run independently from each other. This means, that errors are multiplied by the subsequent steps in the pipeline.
+Another possible point of failure lies in the architecture of the pipeline itself, where certain independent algorithms are run independently from each other. This means, that errors are multiplied by the subsequent steps in the pipeline.
 
 In recent years, a new concept of Deep Feature Matching has been proposed and researched, where the superior semantic capabilities of the deeper layers in convolutional neural networks are used to make matches more robust against factors such as noise and exposure variation and the lower layers are used to refine the features in pixel-coordinates.
 The Deep Feature Matching algorithm proposes an all-in-one solution, where feature extraction and feature matching are merged into one step, therefore reducing the number of factors, where errors can occur.
 
 **🔴TODO: Add general description, of why CNNs promise better performance🔴**
 
-The following section of this wiki examines the paper "DFM: A performance baseline for Deep Feature Matching" in order to determine, if it is viable for the proposed application. Some experiments with noisy images and different algorithms will be carried out.
+The following section of this wiki examines the paper [DFM: A performance baseline for Deep Feature Matching][dfm-paper] in order to determine, if it is viable for the proposed application. Some experiments with noisy images and different algorithms will be carried out.
 
 # Architecture
 ![Architecture of the DFM algorithm][dfm-architecture]
 
-The DFM algorithm uses a pretrained VGG-19 convolutional neural network, which consists of 16 convolutional layers and three fully connected layers. Since the aim of the feature matching algorithm is not object detection, only the first five convolutional layers are used for DFM.
+The DFM algorithm uses a pretrained VGG-19 convolutional neural network, which consists of a total of 16 convolutional layers and three fully connected layers. Since spatial information is lost in the fully connected layers, only the convolutional layers are used for DFM. The layers are grouped as into sections.
+
+| Section | Layers | Layer Size | Layer Depth |
+|---------|---------|---------|---------|
+| Section 1 | conv_1_1, conv_1_2 | $3 \times 3$ | 64 |
+| Section 2 | conv_2_1, conv_2_2 | $3 \times 3$ | 128 |
+| Section 3 | conv_3_1, conv_3_2, conv_3_3, conv_3_4 | $3 \times 3$ | 256|
+| Section 4 | conv_4_1, conv_4_2, conv_4_3, conv_4_4 | $3 \times 3$ | 512 |
+| Section 5 | conv_5_1, conv_5_2, conv_5_3, conv_5_4 | $3 \times 3$ | 512 |
+
+> [!NOTE]  
+> These sections are (**🔴incorrectly🔴**) called layers in the paper, which is why in the following parts, the network will be referred to as having only 5 layers.
+
+Between every Section, there is a $2 \times 2$ MaxPooling layer, which means the image is downscaled to $\frac{1}{16}$ the size of the original image at section 5.
 
 ## Stage 1
 
 ### Generating the Feature Maps
 First the images A and B, that should be matched are propagated through the network and the feature maps at each layer are extracted. We call the feature maps $F_A^L$ and $F_B^L$, where L stands for the corresponding layer of the feature map.
-A Feature Map is a 3D-Tensor $F \in \mathbb{R}^{h \times w \times n}$, where $h \times w$ is the spatial resolution of the feature maps and n is the number of channels. **🔴Link: https://openaccess.thecvf.com/content_CVPR_2019/html/Dusmanu_D2-Net_A_Trainable_CNN_for_Joint_Description_and_Detection_of_CVPR_2019_paper.html🔴**
+A Feature Map is a 3D-Tensor $F \in \mathbb{R}^{h \times w \times n}$, where $h \times w$ is the spatial resolution of the feature maps and n is the number of channels. See [D2-Net][d2-net] for more information.
 
 A Descriptor d can now be found for all spatial coordinates x and y, by stacking the values of all channels n in a vector.
 
 $$
-d_{xy} = 
+d_{x,y} = 
 \begin{pmatrix}
-F(x,y,1) \\
-F(x,y,2) \\
-F(x,y,3) \\
+F_{x,y,1} \\
+F_{x,y,2} \\
+F_{x,y,3} \\
 \vdots \\
-F(x,y,n)
+F_{x,y,n}
 \end{pmatrix}
 $$
 
 A set of all descriptors from image A in layer L are written as $D_A^L$.
-
-This means, the descriptors in DFM are dependent on the Layer Depth, as seen in the architecture of the VGG-19 network.
+Since the number of channels $n$ in a feature map is dependent on the depth of a layer, the descriptors in DFM are so too, which results in the descriptor size being equal to the layer depth in the table above.
 
 ### Dense Nearest Neighbor Search (DNNS)
 Next a Dense Nearest Neighbor Search (DNNS) is carried out in the deepest (5th) layer of the network. Here, potential matches are found by calculating the l2-distance (or euclidean-distance) between all descriptors of image A and B. The distance between two descriptors $d_{xy}^A$ and $d_{xy}^B$ can be calculated by the square root of the quadratic difference of each element;
 
 $$
-l2 = \sqrt{\sum_{j=1}^n{(d_{xyj}^A - d_{xyj}^B)^2}}
+l2 = \sqrt{\sum_{j=1}^n{(d_{x,y,j}^A - d_{x,y,j}^B)^2}}
 $$
 
 Descriptors with the lowest l2-distance are saved as matches $l2_1$ and descriptors with the second lowest l2-distance are saved as second-best matches $l2_2$.
@@ -54,11 +66,11 @@ $$ \frac{l2_1}{l2_2} < rt $$
 For DFM, the ratio threshold differs for every layer, ordered by first layer to last layer, the ratio thresholds are 0.9, 0.9, 0.9, 0.9, 0.95, 1.0.  
 For classical algorithms, a ratio threshold of $rt=0.7$ is usually chosen. **🔴TODO: Check rt value🔴**
 
-### Hierarchial Refinement
-![Hierarchial refinement of feature matches][hierarchial-refinement]
+### Hierarchical Refinement
+![Hierarchical refinement of feature matches][hierarchical-refinement]
 
 Since the features have been extracted in the lowest layer, the resolution and therefore positioning of these features is very poor. The original image has been downsampled by the factor 16 in layer 5, therefore we need to refine these original matches.
-In order to do that, for every feature point, the area in the layer above is selected, that influences that feature point. Since the image is downsampled by 2x2 max pooling layers, this area is always 4 pixels.
+In order to do that, for every feature point, the area in the layer above is selected, that influences that feature point (receptive field). Since the image is downsampled by $2 \times 2$ maxpooling layers, this area is always $2 \times 2$ pixels.
 
 In this area, DNNS is carried out again.
 This can have three possible outcomes, that can be observed in the illustration above on the right side. 
@@ -67,7 +79,7 @@ This can have three possible outcomes, that can be observed in the illustration 
 3. The match is split into multiple matches (blue match)
 
 ## Stage 0
-The above described architecture didn't yield satisfying results for images, that are very twisted or distorted as the author DESCRIBES.
+The above described architecture didn't yield satisfying results for images, that are very twisted or distorted as the authors describe.
 Therefore, they propose the two stage approach, where another stage is added before Stage 1.
 
 ### Generating the Feature Maps
@@ -80,9 +92,9 @@ Afterwards, a DNNS is carried out in the fifth layer to generate the initial mat
 As in Stage 0, a ratio test is used to filter the matches.
 
 ### Generating an initial Geometric Transformation Estimation
-Hierarchial refinement is not used in the Stage 0, instead an approximate geometric transformation is produced, by using the `cv.findHomography` function from the OpenCV library. With this approximate geometric transformation, the initial image B can be warped into an image B', which now approximately lays on image A.
+Hierarchical refinement is not used in the Stage 0, instead an approximate geometric transformation is produced, by using the [cv.findHomography][cv2-findhomography] function from the OpenCV library. With this approximate geometric transformation, the initial image B can be warped into an image B', which now approximately lays on image A.
 
-The Stage 1 can now be used with the warped Image B', which according to the AUTHORS results in a better matching performance.
+The Stage 1 can now be used with the warped Image B', which according to the authors results in a better matching performance.
 
 ## Two Stage Approach
 The algorithm can be run in one of the two following configurations.
@@ -93,14 +105,17 @@ The algorithm can be run in one of the two following configurations.
 The architecture is expected to have the two following effects when used on noisy images.
 
 1. Because of the downsampling using MaxPooling layers, the matches found in the fifth layer are expected to remain robust. Downsampling usually eliminates image noise, therefore the matches found in the deep layers are expected to remain constant.
-2. During the Hierarchial Refinement, matches are better localized, however in the shallow layers of the network, the images are not yet downsampled a lot and therefore more susceptible to image noise.
+2. During the Hierarchical Refinement, matches are better localized, however in the shallow layers of the network, the images are not yet downsampled a lot and therefore more susceptible to image noise.
 
 It is therefore expected, that robust matches are still found on noisy images, however the localization of these images could be affected by image noise. To test this theory, the algorithm was tested against classical algorithms in the following section.
 
 # Testing the Algorithm
 To test the matching performance of the DFM-Algorithm against classical feature extraction algorithms like SIFT, SURF or AKAZE, the [HPatches][hpatches] dataset has been used. It consists of groups of images with different illuminations and viewing angles, as well as the homographies, that map the positions of the images against each other. 
 
-The testing of the algorithms has been performed with the [Image Matching Evaluation][ime-url] repository. This is a modified version of the original IME repository, where different thresholds can be tested, additional programs for plotting results and augmenting noisy images have been added.
+The testing of the algorithms has been performed with the [Image Matching Evaluation][ime-url] repository. This is a modified version of the original IME repository, where different thresholds can be tested and additional programs for plotting results and augmenting noisy images have been added.
+
+> [!NOTE]  
+> If you wish to reproduce the results from the following section, clone the adjusted IME repository and follow the instructions in the reamde.
 
 ## Initial Test
 **🔴TODO: Write description of testing methods here.🔴**
@@ -170,9 +185,11 @@ Continue with the following section for conclusions about the research into Deep
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Research-Conclusion"><strong>Research Conclusion »</strong></a></p>
 
 [dfm-architecture]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/dfm_architecture.png
-[hierarchial-refinement]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hierarchial_refinement.png
+[hierarchical-refinement]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hierarchial_refinement.png
 [hpatches]: https://github.com/hpatches/hpatches-dataset
 [ime-url]: https://github.com/mirkosprojects/IME
+[d2-net]: https://openaccess.thecvf.com/content_CVPR_2019/html/Dusmanu_D2-Net_A_Trainable_CNN_for_Joint_Description_and_Detection_of_CVPR_2019_paper.html
+[dfm-paper]: https://doi.org/10.48550/arXiv.2106.07791
 [skimage]: https://scikit-image.org/
 [mma]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/mma.png
 [hea]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea.png
@@ -182,3 +199,5 @@ Continue with the following section for conclusions about the research into Deep
 [hea-speckle]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea_speckle.png
 [mma-all]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/mma_all.png
 [hea-all]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea_all.png
+[vgg-19]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/vgg_19.png
+[cv2-findhomography]: https://docs.opencv.org/3.4/d9/d0c/group__calib3d.html#gafd3ef89257e27d5235f4467cbb1b6a63
