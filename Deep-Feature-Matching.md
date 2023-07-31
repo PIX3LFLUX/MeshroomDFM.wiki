@@ -63,8 +63,8 @@ After finding all possible matches, they are filtered by carrying out a ratio te
 
 $$ \frac{l2_1}{l2_2} < rt $$
 
-For DFM, the ratio threshold differs for every layer, ordered by first layer to last layer, the ratio thresholds are 0.9, 0.9, 0.9, 0.9, 0.95, 1.0.  
-For classical algorithms, a ratio threshold of $rt=0.7$ is usually chosen. **🔴TODO: Check rt value🔴**
+For DFM, the ratio threshold differs for every layer, ordered by first to last layer, the ratio thresholds are 0.9, 0.9, 0.9, 0.9, 0.95.  
+For SIFT, a ratio threshold $rt=0.7$ was found to produce the best results. Since the ratio test is carried out multiple times in DFM, higher values have been chosen. The ratios from the first three DFM-layers multiply to $rt = 0.9^3 = 0.729$.
 
 ### Hierarchical Refinement
 ![Hierarchical refinement of feature matches][hierarchical-refinement]
@@ -131,15 +131,16 @@ The number of features and matches are displayed in the table below, where DFM a
 
 > [!NOTE]  
 > For DFM, every feature is automatically a match, since the Dense Nearest Neighbor Search is executed directly in the algorithm, while with the classical algorithms, the Nearest Neighbor Search is a separate step.
+e
 
 | Algorithm | #Features | #Matches |
 |--------|--------|--------|
-| AKAZE | **🔴TODO** | **🔴TODO** |
-| DFM | **🔴TODO** | **🔴TODO** |
-| KAZE | **🔴TODO** | **🔴TODO** |
-| ORB | **🔴TODO** | **🔴TODO** |
-| SIFT | **🔴TODO** | **🔴TODO** |
-| SURF | **🔴TODO** | **🔴TODO** |
+| AKAZE | 2691 | 658 |
+| DFM | 7927| 7927 |
+| KAZE | 3116 | 1014 |
+| ORB | 499 | 100 |
+| SIFT | 4565 | 1291 |
+| SURF | 5997 | 1377 |
 
 ### Homography Estimation Accuracy (HEA)
 ![Homography Estimation Accuracy of different algorithms on the HPatches dataset][hea]
@@ -155,14 +156,14 @@ Lastly, the results of all images are averaged and plotted in the image above.
 
 The HEA results show, that DFM still produces the best results for illumination changes at every threshold, however in the viewpoint changes, specifically at lower thresholds, most classical algorithms produce better results. At the 10px threshold, DFM catches up to SIFT and even surpasses KAZE. This suggests, that the DFM-algorithm is most useful for illumination changes and can be used for viewpoint changes, however with a larger localization error than SIFT or AKAZE.
 
-| Algorithm | #Features | #Inliers |
+| Algorithm | #Matches | #Inliers |
 |--------|--------|--------|
-| AKAZE | **🔴TODO** | **🔴TODO** |
-| DFM | **🔴TODO** | **🔴TODO** |
-| KAZE | **🔴TODO** | **🔴TODO** |
-| ORB | **🔴TODO** | **🔴TODO** |
-| SIFT | **🔴TODO** | **🔴TODO** |
-| SURF | **🔴TODO** | **🔴TODO** |
+| AKAZE | 658 | 472 |
+| DFM | 7927 | 7263 |
+| KAZE | 1014 | 793 |
+| ORB | 100 | 58 |
+| SIFT | 1291 | 952 |
+| SURF | 1377 | 866 |
 
 ## Testing Noisy Images
 In order to test the matching performance of the algorithms on noisy images, the [skimage][skimage] package was used to add artificial noise to the dataset.
@@ -182,13 +183,40 @@ The two images below show the MMA and HEA results of the algorithms, where the s
 ![Mean Matching Accuracy of different algorithms using original images and images with gaussian noise][mma-gauss]
 * Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with gaussian noise
 
+| Algorithm | #Features | #Matches |
+|--------|--------|--------|
+| AKAZE | 2893 | 614 |
+| DFM | 2372| 2372 |
+| KAZE | 3261 | 985 |
+| ORB | 499 | 86 |
+| SIFT | 5101 | 889 |
+| SURF | 9923 | 1485 |
+
 #### Speckle Noise
 ![Mean Matching Accuracy of different algorithms using original images and images with speckle noise][mma-speckle]
 * Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with speckle noise
 
+| Algorithm | #Features | #Matches |
+|--------|--------|--------|
+| AKAZE | 3507 | 813 |
+| DFM | 5633| 5633 |
+| KAZE | 4072 | 1297 |
+| ORB | 2799 | 95 |
+| SIFT | 5431 | 1290 |
+| SURF | 7474 | 1480 |
+
 #### Salt & Pepper Noise
 ![Mean Matching Accuracy of different algorithms using original images and images with salt & pepper noise][mma-sp]
 * Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with salt & pepper noise
+
+| Algorithm | #Features | #Matches |
+|--------|--------|--------|
+| AKAZE | 2712 | 644 |
+| DFM | 4212| 4212 |
+| KAZE | 3131 | 1006 |
+| ORB | 499 | 88 |
+| SIFT | 4685 | 1198 |
+| SURF | 6889 | 1386 |
 
 As in the initial testing, DFM has a better Mean Matching Accuracy than the classical algorithms.
 SIFT and SURF show a major decrease in MMA, especially for gaussian noise, while KAZE and AKAZE almost maintain their MMA for speckle and salt & pepper noise and only show a slight decrease for gaussian noise. ORB is the overall worst algorithm and also decreases in MMA for all noise types, however not as much as SIFT and SURF for gaussian noise.
@@ -202,13 +230,40 @@ Another observation that can be made for DFM, is that the MMA for noisy images s
 ![Homography Estimation Accuracy of different algorithms using original images and images with gaussian noise][hea-gauss]
 * Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with gaussian noise
 
+| Algorithm | #Matches | #Inliers |
+|--------|--------|--------|
+| AKAZE | 614 | 389 |
+| DFM | 2372 | 1875 |
+| KAZE | 985 | 723 |
+| ORB | 86 | 40 |
+| SIFT | 889 | 434 |
+| SURF | 1485 | 534 |
+
 #### Speckle Noise
 ![Homography Estimation Accuracy of different algorithms using original images and images with speckle noise][hea-speckle]
 * Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with speckle noise
 
+| Algorithm | #Matches | #Inliers |
+|--------|--------|--------|
+| AKAZE | 813 | 560 |
+| DFM | 5633 | 5002 |
+| KAZE | 1297 | 1002 |
+| ORB | 95 | 51 |
+| SIFT | 1290 | 851 |
+| SURF | 1480 | 817 |
+
 #### Salt & Pepper Noise
 ![Homography Estimation Accuracy of different algorithms using original images and images with salt & pepper noise][hea-sp]
 * Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with salt & pepper noise
+
+| Algorithm | #Matches | #Inliers |
+|--------|--------|--------|
+| AKAZE | 644 | 453 |
+| DFM | 4212 | 3711 |
+| KAZE | 1006 | 779 |
+| ORB | 88 | 43 |
+| SIFT | 1198 | 830 |
+| SURF | 1386 | 772 |
 
 DFM is still the best performing algorithm in HEA, when considering illumination changes, regardless of noise type. However the performance for viewpoint changes drops significantly. For gaussian noise, DFM drops below every algorithm except ORB, however it shows the steepest curve, suggesting it could catch up to the other algorithms for higher pixel thresholds.
 For speckle and salt & pepper noise, DFM doesn't perform quite as bad and lies about in the middle of the other algorithms.
