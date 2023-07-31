@@ -183,6 +183,29 @@ The two images below show the MMA and HEA results of the algorithms, where the s
 ![Mean Matching Accuracy of different algorithms using original images and images with gaussian noise][mma-gauss]
 * Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with gaussian noise
 
+#### Speckle Noise
+![Mean Matching Accuracy of different algorithms using original images and images with speckle noise][mma-speckle]
+* Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with speckle noise
+
+#### Salt & Pepper Noise
+![Mean Matching Accuracy of different algorithms using original images and images with salt & pepper noise][mma-sp]
+* Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with salt & pepper noise
+
+<table>
+<tr><th>Original Images</th><th>Gaussian Noise</th><th>Speckle Noise</th><th>Salt & Pepper Noise</th></tr>
+<tr><td>
+
+| Algorithm | #Features | #Matches |
+|--------|--------|--------|
+| AKAZE | 2691 | 658 |
+| DFM | 7927| 7927 |
+| KAZE | 3116 | 1014 |
+| ORB | 499 | 100 |
+| SIFT | 4565 | 1291 |
+| SURF | 5997 | 1377 |
+
+</td><td>
+
 | Algorithm | #Features | #Matches |
 |--------|--------|--------|
 | AKAZE | 2893 | 614 |
@@ -192,9 +215,7 @@ The two images below show the MMA and HEA results of the algorithms, where the s
 | SIFT | 5101 | 889 |
 | SURF | 9923 | 1485 |
 
-#### Speckle Noise
-![Mean Matching Accuracy of different algorithms using original images and images with speckle noise][mma-speckle]
-* Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with speckle noise
+</td><td>
 
 | Algorithm | #Features | #Matches |
 |--------|--------|--------|
@@ -205,9 +226,7 @@ The two images below show the MMA and HEA results of the algorithms, where the s
 | SIFT | 5431 | 1290 |
 | SURF | 7474 | 1480 |
 
-#### Salt & Pepper Noise
-![Mean Matching Accuracy of different algorithms using original images and images with salt & pepper noise][mma-sp]
-* Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with salt & pepper noise
+</td><td>
 
 | Algorithm | #Features | #Matches |
 |--------|--------|--------|
@@ -217,6 +236,8 @@ The two images below show the MMA and HEA results of the algorithms, where the s
 | ORB | 499 | 88 |
 | SIFT | 4685 | 1198 |
 | SURF | 6889 | 1386 |
+
+</td></tr> </table>
 
 As in the initial testing, DFM has a better Mean Matching Accuracy than the classical algorithms.
 SIFT and SURF show a major decrease in MMA, especially for gaussian noise, while KAZE and AKAZE almost maintain their MMA for speckle and salt & pepper noise and only show a slight decrease for gaussian noise. ORB is the overall worst algorithm and also decreases in MMA for all noise types, however not as much as SIFT and SURF for gaussian noise.
@@ -230,6 +251,29 @@ Another observation that can be made for DFM, is that the MMA for noisy images s
 ![Homography Estimation Accuracy of different algorithms using original images and images with gaussian noise][hea-gauss]
 * Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with gaussian noise
 
+#### Speckle Noise
+![Homography Estimation Accuracy of different algorithms using original images and images with speckle noise][hea-speckle]
+* Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with speckle noise
+
+#### Salt & Pepper Noise
+![Homography Estimation Accuracy of different algorithms using original images and images with salt & pepper noise][hea-sp]
+* Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with salt & pepper noise
+
+<table>
+<tr><th>Original Images</th><th>Gaussian Noise</th><th>Speckle Noise</th><th>Salt & Pepper Noise</th></tr>
+<tr><td>
+
+| Algorithm | #Matches | #Inliers |
+|--------|--------|--------|
+| AKAZE | 658 | 472 |
+| DFM | 7927 | 7263 |
+| KAZE | 1014 | 793 |
+| ORB | 100 | 58 |
+| SIFT | 1291 | 952 |
+| SURF | 1377 | 866 |
+
+</td><td>
+
 | Algorithm | #Matches | #Inliers |
 |--------|--------|--------|
 | AKAZE | 614 | 389 |
@@ -239,9 +283,7 @@ Another observation that can be made for DFM, is that the MMA for noisy images s
 | SIFT | 889 | 434 |
 | SURF | 1485 | 534 |
 
-#### Speckle Noise
-![Homography Estimation Accuracy of different algorithms using original images and images with speckle noise][hea-speckle]
-* Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with speckle noise
+</td><td>
 
 | Algorithm | #Matches | #Inliers |
 |--------|--------|--------|
@@ -252,9 +294,7 @@ Another observation that can be made for DFM, is that the MMA for noisy images s
 | SIFT | 1290 | 851 |
 | SURF | 1480 | 817 |
 
-#### Salt & Pepper Noise
-![Homography Estimation Accuracy of different algorithms using original images and images with salt & pepper noise][hea-sp]
-* Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with salt & pepper noise
+</td><td>
 
 | Algorithm | #Matches | #Inliers |
 |--------|--------|--------|
@@ -264,6 +304,8 @@ Another observation that can be made for DFM, is that the MMA for noisy images s
 | ORB | 88 | 43 |
 | SIFT | 1198 | 830 |
 | SURF | 1386 | 772 |
+
+</td></tr> </table>
 
 DFM is still the best performing algorithm in HEA, when considering illumination changes, regardless of noise type. However the performance for viewpoint changes drops significantly. For gaussian noise, DFM drops below every algorithm except ORB, however it shows the steepest curve, suggesting it could catch up to the other algorithms for higher pixel thresholds.
 For speckle and salt & pepper noise, DFM doesn't perform quite as bad and lies about in the middle of the other algorithms.
