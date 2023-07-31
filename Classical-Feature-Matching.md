@@ -91,13 +91,15 @@ To filter out matches, that lie too close to each other, a ratio test is carried
 $$ \frac{l2_1}{l2_2} < rt $$
 
 ### Mutual Matches
-[Mutual matches between 2D-descriptors][mutual-nn]
+![Mutual matches between 2D-descriptors][sift-mutual-nn]
+
 In the above described Nearest Neighbor Search, matches have been found by searching for a minimum l2-distance from $d^A$ to $d^B$. However these matches don't have to be mutual as the image above shows. Here the descriptor is represented in 2D-space and therefore has dimensions of $1 \times 2$. Descriptors from image A are displayed as blue dots and descriptors from image B are displayed as red rectangles. Only the matches with green arrows are mutual matches, while matches with grey arrows only have minimal l2-distance in one direction.
 
 Therefore, it is evaluated, if matches are mutual by repeating the Nearest Neighbor Search "in the other direction".
 
 ## Geometric Transformation Estimation
-**🔴TODO: Geometric Transformation Estimation Section.🔴**
+Geometric Transformation Estimation is the last step in the above Image Matching Pipeline and essential in order to compute 3D-Scans. However the Deep Feature Matching Architecture only aims to replace the feature detection, feature extraction and feature matching steps. Therefore a deeper analysis of the algorithm used for Geometric Transformation Estimation is not needed.
+
 
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Deep-Feature-Matching"><strong>Deep Feature Matching »</strong></a></p>
 
