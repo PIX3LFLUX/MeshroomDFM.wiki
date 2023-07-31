@@ -172,8 +172,8 @@ Sensor noise can be estimated, by adding gaussian noise to the original images. 
 | Noise Type | Parameters |
 |--------|--------|
 | gaussian | mean: 0, variance: 0.01 |
-| speckle | mean: 0, variance: 0.01 |
-| salt & pepper | amount: ? |
+| speckle | mean: 0.3, variance: 0.01 |
+| salt & pepper | amount: 0.005 |
 
 The two images below show the MMA and HEA results of the algorithms, where the straight line represents the original images, the dotted line represents images with speckle noise and the dashed line represents the images with salt & pepper noise.
 
