@@ -76,8 +76,6 @@ Since the orientations of the final 16 histograms were calculated relative to th
 Because of the octaves with different downsampled images and the smoothing with the factor $\sigma$, the features are robust against scaling. Since the descriptor is calculated relative to it's orientation, the algorithm is robust against rotation and distortion.
 
 ## Nearest Neighbor Search
-**🔴TODO: Complete Nearest Neighbor Search, might belong to SIFT🔴**
-
 The next step in the image matching pipeline is feature matching, which searches for similar descriptors in different images. Because the descriptors are represented by vectors, the similarity can be calculated with the l2-distance (or euclidian distance). The formula below shows how to calculate the l2-distance between the two descriptors $d^A$ from image A and $d^B$ from image B, where each descriptor has the dimensions $1 \times n$.
 
 $$ l2 = \sqrt{\sum_{j=1}^n{(d_j^A - d_j^B)^2}} $$
