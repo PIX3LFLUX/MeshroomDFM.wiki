@@ -78,11 +78,23 @@ Because of the octaves with different downsampled images and the smoothing with 
 ## Nearest Neighbor Search
 **🔴TODO: Complete Nearest Neighbor Search, might belong to SIFT🔴**
 
-The next step in the image matching pipeline is feature matching, which searches for similar descriptors in different images. Because the descriptors are represented by vectors, the similarity can be calculated with the l2-distance (or euclidian distance) as shown below.
-$$l2 = \sqrt{\sum_{i=0}^n{v_i^2}}$$
-TODO: check if l2-distance is used here.
-For every descriptor in image A, the l2-distance to every descriptor in image B is calculated. Afterwards the distances are sorted from minimum to maximum distance and a ratio test is carried out.
-This test calculates the ratio between the best matching descriptors (the ones with minimal l2-distance) and the second best matching descriptors. If the ratio is above a certain threshold, the match is discarded, otherwise the features are matched.
+The next step in the image matching pipeline is feature matching, which searches for similar descriptors in different images. Because the descriptors are represented by vectors, the similarity can be calculated with the l2-distance (or euclidian distance). The formula below shows how to calculate the l2-distance between the two descriptors $d^A$ from image A and $d^B$ from image B, where each descriptor has the dimensions $1 \times n$.
+
+$$ l2 = \sqrt{\sum_{j=1}^n{(d_j^A - d_j^B)^2}} $$
+
+The l2-distance is calculated for every descriptor in image A to every descriptor in image B.
+The match between $d^A$ and $d^B$ with the lowest l2-distance is saved as best match with the distance $l2_1$, and the second lowest as $l2_2$.
+
+### Ratio Test
+To filter out matches, that lie too close to each other, a ratio test is carried out, where the distance between the best match and second best match has to be below the ratio threshold $rt$, otherwise the match is discarded.
+
+$$ \frac{l2_1}{l2_2} < rt $$
+
+### Mutual Matches
+[Mutual matches between 2D-descriptors][mutual-nn]
+In the above described Nearest Neighbor Search, matches have been found by searching for a minimum l2-distance from $d^A$ to $d^B$. However these matches don't have to be mutual as the image above shows. Here the descriptor is represented in 2D-space and therefore has dimensions of $1 \times 2$. Descriptors from image A are displayed as blue dots and descriptors from image B are displayed as red rectangles. Only the matches with green arrows are mutual matches, while matches with grey arrows only have minimal l2-distance in one direction.
+
+Therefore, it is evaluated, if matches are mutual by repeating the Nearest Neighbor Search "in the other direction".
 
 ## Geometric Transformation Estimation
 **🔴TODO: Geometric Transformation Estimation Section.🔴**
@@ -94,3 +106,4 @@ This test calculates the ratio between the best matching descriptors (the ones w
 [sift-pyramid]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/sift_gauß_pyramid.png
 [sift-histogram]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/sift_histogram.png
 [sift-extrema]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/sift_local_extrema.jpg
+[sift-mutual-nn]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/sift_mutual_nn.png
