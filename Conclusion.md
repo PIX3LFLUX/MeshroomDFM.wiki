@@ -17,10 +17,11 @@ A first look into the source code reveals, that SfM fails at the [computePyramid
 Therefore, it could be a first step, to extract the descriptors from the feature map of the first layer in the DFM-algorithm and save them into the same folder as the matches.
 
 ### Testing additional Algorithms
-Other feature matching algorithms, such as [LoFTR: Detector-Free Local Feature Matching with Transformers][loftr] could be tested for it's performance on noisy images using the IME repository.
+Other feature matching algorithms, such as [LoFTR: Detector-Free Local Feature Matching with Transformers][loftr-paper] could be tested for their performance on noisy images using the adjusted IME repository.
 
 ### Implementing additional Algorithms into Meshroom
 The Developer Documentation should provide all necessary information to implement other algorithms into Meshroom.
+The chapter [[Usage|Usage]] describes the input and output format, that the algorithm has to follow and the [[Nodes|Nodes]] and [[Building an Executable|Building-an-Executable]] chapters describe, how to implement new Nodes into the Meshroom GUI.
 
 
 [ime-url]: https://github.com/mirkosprojects/IME
