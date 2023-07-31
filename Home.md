@@ -47,3 +47,5 @@ Since Developer Documentation for creating custom Meshroom Nodes is hard to come
 [meshroom-url]: https://github.com/alicevision/Meshroom
 [ime-url]: https://github.com/mirkosprojects/IME
 [hpatches-url]: https://github.com/hpatches/hpatches-dataset
+[icon]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/neural.png
+[dfm-url]: https://github.com/ufukefe/DFM
