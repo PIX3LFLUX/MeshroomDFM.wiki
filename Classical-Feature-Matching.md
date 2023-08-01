@@ -26,7 +26,8 @@ Since the intensity change is almost constant along the whole edge, corners are 
 ### Geometric Transformation Estimation
 * Lastly the Geometric Transformation Estimation searches for geometric transformations, that match rotation, translation and scale between the images. This step is necessary in order to determine the spatial location of the cameras, that were used to capture the images, which in turn is required for the construction of 3D-scans.
 
-The next section will describe the above steps by example of the currently most popular algorithms.
+# Evaluating the Image Matching Pipeline by Examples
+The next section will describe the Image Matching Pipeline from above by example of the currently most popular algorithms `SIFT`, `Nearest Neighbor Search` and `RANSAC`.
 
 ## Scale Invariant Feature Transform (SIFT)
 Todays most used algorithm for feature detection and extraction is the Scale Invariant Feature Transform (SIFT), which was initially proposed by David G. Lowe in 1999.
@@ -84,7 +85,10 @@ The bins of all histograms are stored in a vector of the size $16 \cdot 8 = 128$
 Since the orientations of the final 16 histograms were calculated relative to the descriptors orientation, the descriptor is invariant to rotation.
 
 ## Nearest Neighbor Search
-The next step in the image matching pipeline is feature matching, which searches for similar descriptors in different images. Because the descriptors are represented by vectors, the similarity can be calculated with the l2-distance (or euclidian distance). The formula below shows how to calculate the l2-distance between the two descriptors $d^A$ from image A and $d^B$ from image B, where each descriptor has the dimensions $1 \times n$.
+The next step in the image matching pipeline is feature matching, which searches for similar descriptors in different images. Because the descriptors are represented by vectors, the similarity can be calculated with the l2-distance (or euclidian distance). 
+
+### l2-Distance
+The formula below shows how to calculate the l2-distance between the two descriptors $d^A$ from image A and $d^B$ from image B, where each descriptor has the dimensions $1 \times n$.
 
 $$ l2 = \sqrt{\sum_{j=1}^n{(d_j^A - d_j^B)^2}} $$
 
@@ -99,11 +103,11 @@ $$ \frac{l2_1}{l2_2} < rt $$
 ### Mutual Matches
 ![Mutual matches between 2D-descriptors][sift-mutual-nn]
 
-The matches found in the Nearest Neighbor Search don't have to be mutual as the image above shows. Here the descriptor is represented as blue and red dots in 2D-space and therefore has dimensions of $1 \times 2$. The descriptor $d^{A1}$ matches to $d^{B1}$, however both descriptors $d^{B1}$ and $d^{B2}$ match to $d^{A1}$. Therefore only $d^{A1}$, $d^{B1}$ is a mutual match, which has to be tested for by carrying out a Nearest Neighbor Search "in both directions".
+The matches found in the Nearest Neighbor Search don't have to be mutual as the image above shows. Here the descriptors are represented as blue and red dots in 2D-space and therefore have dimensions of $1 \times 2$. The descriptor $d^{A1}$ matches to $d^{B1}$, however both descriptors $d^{B1}$ and $d^{B2}$ match to $d^{A1}$. Therefore only $d^{A1}$, $d^{B1}$ is a mutual match, which has to be tested for by carrying out a Nearest Neighbor Search "in both directions".
 
 
-## Geometric Transformation Estimation
-Geometric Transformation Estimation is the last step in the above Image Matching Pipeline and essential in order to compute 3D-Scans. However the Deep Feature Matching Architecture only aims to replace the feature detection, feature extraction and feature matching steps. Therefore a deeper analysis of the algorithm used for Geometric Transformation Estimation is not needed.
+## RANSAC
+Geometric Transformation Estimation is the last step in the above Image Matching Pipeline and essential in order to compute 3D-Scans. However the Deep Feature Matching Architecture only aims to replace the feature detection, feature extraction and feature matching steps. Therefore a deeper analysis of the RANSAC-algorithm, that is used for Geometric Transformation Estimation, is not needed.
 
 
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Deep-Feature-Matching"><strong>Deep Feature Matching »</strong></a></p>
