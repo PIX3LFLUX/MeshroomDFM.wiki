@@ -1,7 +1,8 @@
 The overall goal of this project was to evaluate the performance of feature matching algorithms in order to improve the 3D-Scans from the 3D-Scanner in the Pixelflux Laboratory at the Hochschule Karlsruhe. 
 In order to do that, a closer look at classical feature matching algorithms was needed. Therefore, the architecture of todays most popular algorithm SIFT was evaluated and examined for possible points of failure when used on noisy images.
+
 Afterwards a research for Deep Feature Matching Algorithms was started, where the algorithm proposed in [DFM: A Performance Baseline for Deep Feature Matching][dfm-paper] was found to be worth testing.
-Next the architecture of this paper was analyzed to determine, if it could be suitable for improving feature matching performance on noisy images. 
+Next the architecture, proposed in this paper was analyzed to determine if it could be suitable for improving feature matching performance on noisy images. 
 Since the deepest layers of the CNN promised robust matches, while filtering out noise, the next step was to evaluate the performance, by testing the algorithm with different noise types.
 Therefore, the [IME][ime-url] repository had to be adapted to augment the dataset with noise, plot the results and execute the algorithms with the correct parameters. This proved to be very helpful for evaluation and can be built upon in the future to evaluate different algorithms.
 
