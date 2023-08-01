@@ -7,15 +7,15 @@ Let's first take a look at an example for a classical Image Matching Pipeline.
 
 The Image Matching Pipeline above is split into the four steps `Feature Detection`, `Feature Extraction`, `Feature Matching` and `Geometric Transformation Estimation`.
 
-The concept behind the pipeline stems from human perception, where edge detection plays a major role, since the eye can detect local differences far better than global ones due to lateral inhibition. As a result, it helps humans in object recognition, where edges and shadows carry significant information about the spatial location of objects.
+### Feature Detection
+* Feature Detection is the process of searching for unique keypoints in images, such as edges or corners. They are marked in the leftmost image above with green circles.
+
+The concept behind feature detection stems from human perception, where edge detection plays a major role, since the eye can detect local differences far better than global ones due to lateral inhibition. As a result, it helps humans in object recognition, where edges and shadows carry significant information about the spatial location of objects.
 
 * An **edge** is defined as a discontinuity or sharp change in intensity.
 * A **corner** occurs at the boundary of two edges.
 
 Since the intensity change is almost constant along the whole edge, corners are specifically searched for as keypoints in images. Corners are more likely to be unique in the image region.
-
-### Feature Detection
-* Feature Detection is the process of searching for unique keypoints in images, such as edges or corners. They are marked in the leftmost image above with green circles.
 
 ### Feature Extraction
 * During the Feature Extraction step, a descriptor is computed, that encodes information about the local region, where the feature has been detected. This is necessary in order to track the position of the keypoints through multiple images. The second image above shows a representation of a descriptor that is calculated using the Scale Invariant Feature Transform (SIFT) algorithm, which will be covered later in this wiki.
@@ -29,7 +29,7 @@ Since the intensity change is almost constant along the whole edge, corners are 
 The next section will describe the above steps by example of the currently most popular algorithms.
 
 ## Scale Invariant Feature Transform (SIFT)
-Todays most used algorithm for feature detection and extraction is the Scale Invariant Feature Transform (SIFT), which was initially proposed by David G. Lowe in XX.XX.XXX.
+Todays most used algorithm for feature detection and extraction is the Scale Invariant Feature Transform (SIFT), which was initially proposed by David G. Lowe in 1999.
 It produces 128-element sized vectors, called descriptors, for every keypoint, that encode information about a keypoints local region and orientation. The following section will give a quick introduction to the methodology behind SIFT in order to reference similarities with the later proposed Deep Feature Matching Algorithm. 
 
 ### Difference of Gaussian (DoG) Pyramid
@@ -44,7 +44,7 @@ where the gaussian function $G(x,y,\sigma)$ is defined as:
 $$ G(x,y,\sigma) = \frac{1}{2 \pi \sigma^2} \cdot e^{-(x^2+y^2)/2\sigma^2} $$
 
 The scale parameter $\sigma$ defines the ammount of blur, that is applied to the image $I(x,y)$.
-To generate a scale space consisting of multiple images, the input image is progressively blurred by applying the gaussian function with an increasing scale parameter $\sigma$. The scale space is called "octave" in the image above.
+To generate a scale space consisting of multiple images, the input image is progressively blurred by applying the gaussian function with an increasing scale parameter $\sigma$. The scale space is represented by five images next to an arrow in the image above, where the two scale spaces "first octave" and "next octave" are displayed.
 
 Multiple octaves are created by downscaling the original image multiple times and repeating the scale space generation on each of these downscaled images. In the image above, two such octaves containing five increasingly blurry images are displayed.
 
@@ -53,15 +53,26 @@ Next the Difference of Gaussian (DoG) pyramid is calculated as the difference of
 ### Searching for extrema
 ![SIFT Extrema][sift-extrema]
 
-In the two middle images of an octave, the algorithm searches for extrema, by looking at each pixel and determining if it has the maximum or minimum value of it's neighboring 26 pixels as displayed in the image above. This step is repeated in every octave.
+In the two middle images of an octave, the algorithm searches for extrema by looking at each pixel and determining if it has the maximum or minimum value of it's neighboring 26 pixels. This step is repeated in every octave.
 
-### Filtering the keypoints
-The keypoints are filtered by discarding keypoints with low contrast and keypoints that lie on edges.
+### Filtering and refining the keypoints
+In the next step, the features found are examined using various stability conditions. For example, features that have a low contrast with respect to their neighboring pixels can be removed, as they are particularly susceptible to noise. In addition, the exact location of a feature is determined using a Taylor series.  
+Lastly, keypoints that lie on edges have to be filtered by evaluating the curvature around the keypoint. 
 
 ### Caclulating the Orientation
 ![Histogram, divided in 10 degree bins][sift-histogram]
 
-In a defined region around the keypoint, the gradient orientations and magnitudes are calculated and the results are entered into a histogram with 36 10° bins, that can be seen in the image above. The maximum bin is the orientation of the keypoint. If there is another bin, that is above 80% of the maximum bin, it is saved as a second keypoint with a different orientation.  
+In a defined region around the keypoint, the gradient orientations $\theta$ and magnitudes $m$ are calculated from the formulas below and the results are entered into a histogram with 36 10° bins, that can be seen in the image above. 
+
+$$
+\theta(x,y) = tan^{-1} \left( \frac{L(x,y+1) - L(x,y+1)}{L(x+1,y) - L(x-1,y)} \right)
+$$
+
+$$
+m(x,y) = \sqrt{(L(x+1,y) - L(x-1,y))^2 + (L(x,y+1 - L(x,y-1))^2}
+$$
+
+The maximum bin is the orientation of the keypoint. If there is another bin, that is above 80% of the maximum bin, it is saved as a second keypoint with a different orientation.  
 Keypoints can be discarded if no dominating orientation is found.
 
 ### Calculating the Descriptor
