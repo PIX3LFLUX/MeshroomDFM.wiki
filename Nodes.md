@@ -1,4 +1,4 @@
-The Meshroom Photogrammetry Pipeline consists of multiple elements called Nodes. A node represents an independent task or program, that can be executed by the pipeline. Custom Meshroom plugins can be written as nodes and placed inside the pipeline via the User Interface. A node has input and output parameters, that can either be entered by the user or connected to the inputs and outputs of other nodes.
+The Meshroom Photogrammetry Pipeline consists of multiple elements called Nodes. A node represents an independent task or program, that can be executed by the pipeline. Custom Meshroom plugins can be written as nodes and placed inside the pipeline via the User Interface. A node has input and output parameters, that can either be entered by the user or connected to the inputs and outputs of adjacent nodes.
 
   > [!IMPORTANT]  
   > It is recommended to use Command Line Nodes for the Deep Feature Matching Algorithm, since it depends on libraries such as cudatoolkit, torchvision, etc.
@@ -19,12 +19,6 @@ Most meshroom nodes are programmed as command line nodes. They use the `commandL
 To make a python program executable, you can use pyinstaller. This will be covered in [[Building an Executable|Building-an-Executable]].\
 The benefit of Command Line Nodes is that the program is self-contained in an executable and doesn't depend on any other packages.
 
-<!-- <ul>
-  <li style="list-style-type: '👍 '">No package dependecy issues
-  <li style="list-style-type: '👎 '">Has to be exported to executable
-  <li style="list-style-type: '👎 '">Logging is more difficult
-</ul> -->
-
 ## Native Python Nodes
 
 ```py
@@ -40,8 +34,8 @@ class MyNode(desc.Node):
 ```
 
 Some nodes, such as [SketchFabUpload.py][sketchfabupload] are implemented as Native Python Nodes.
-These are usually simple nodes, that don't rely on additional libraries and are therefore easier to distribute.
-If you need additional libraries in your Native Python Node, you have to place the additional packages into the `lib` directory.
+These are usually simple nodes, that don't rely on additional packages and are therefore easier to distribute.
+If you need additional packages in your Native Python Node, you have to place them into the `lib` directory.
 
 ## Relevant Meshroom Directories
 
@@ -145,7 +139,7 @@ The `commandLine` variable gets executed in the shell. There are two options to 
 > All Elements (`File`, `IntParam`, `FloatParam`, `BoolParam`, `StringParam`, `ListAttribute`, `GroupAttribute`, `ChoiceParam`) can be found in the [desc.py Source Code][meshroom-desc.py].
 
 ## Implementing custom Feature Matching Algorithms
-If you wish to implement a custom Feature Detection, Extraction and Matching Algorithm, take a look at the chapter [[Usage|Usage]]. It explains the required file structure of the input and output files, that your algorithm has to follow.
+If you wish to implement a custom Feature Detection, Extraction or Matching Algorithm, take a look at the chapter [[Usage|Usage]]. It explains the required file structure of the input and output files, that your algorithm has to follow.
 
 The [dfm_wrapper.py][dfm-wrapper] source code is also worth looking at. It executes the DFM-algorithm and formats it's features and matches according to the structure described in [[Usage|Usage]].
 
