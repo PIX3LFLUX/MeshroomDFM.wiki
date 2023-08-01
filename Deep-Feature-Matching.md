@@ -28,7 +28,7 @@ Between every Section, there is a $2 \times 2$ MaxPooling layer, which means the
 
 ### Generating the Feature Maps
 First the images A and B, that should be matched are propagated through the network and the feature maps $F^A$ and $F^B$ are extracted at every layer. 
-A Feature Map is a 3D-Tensor $F \in \mathbb{R}^{h \times w \times n}$, where $h \times w$ is the spatial resolution of the feature maps and n is the number of channels. See [D2-Net][d2-net] for more information.
+A Feature Map is a 3D-Tensor $F \in \mathbb{R}^{h \times w \times n}$, where $h \times w$ is the spatial resolution and n is the number of channels. See [D2-Net][d2-net] for more information.
 
 A Descriptor d can now be found at the spatial coordinates x and y, by stacking the values of all channels n in a vector.
 
@@ -43,20 +43,20 @@ F_{x,y,n}
 \end{pmatrix}
 $$
 
-Since the number of channels $n$ in a feature map is dependent on the depth of a layer, the descriptors in DFM are so too, which results in the descriptor size being equal to the layer depth in the table above.
+Since the number of channels $n$ in a feature map is dependent on the depth of a layer, the descriptors in DFM are so too, which results in the descriptor size being equal to the layer depth in the table above, respective to the layer which the feature map was extracted at.
 
 ### Dense Nearest Neighbor Search (DNNS)
-Next a Dense Nearest Neighbor Search (DNNS) is carried out in the deepest (5th) layer of the network. Here, potential matches are found by calculating the l2-distance (or euclidean-distance) between all descriptors of image A and B. The distance between two descriptors $d_{x,y}^A$ and $d_{x,y}^B$ can be calculated by the square root of the quadratic difference of each element in $d_{x,y}^A$ and $d_{x,y}^B$.
+Next a Dense Nearest Neighbor Search (DNNS) is carried out in the deepest (5th) layer of the network. Here, potential matches are found by calculating the l2-distance (or euclidean-distance) between all descriptors of image A and B. The distance between two descriptors $d_{x_A,y_A}^A$ and $d_{x_B,y_B}^B$ can be calculated by the square root of the quadratic difference of each element in $d_{x_A,y_A}^A$ and $d_{x_B,y_B}^B$. Note that the spatial coordinates $x_A, y_A$ and $x_B, y_B$ don't have to be identical.
 
 $$
-l2 = \sqrt{\sum_{j=1}^n{(d_{x,y,j}^A - d_{x,y,j}^B)^2}}
+l2_{x_A,y_A,x_B,y_B} = \sqrt{\sum_{j=1}^n{(d_{x_A,y_B,j}^A - d_{x_A,y_B,j}^B)^2}}
 $$
 
-The two descriptors $d_{x,y}^A$ and $d_{x,y}^B$ with the lowest l2-distance are saved as the best match with an l2-distance $l2_1$ and the two descriptors with the second lowest l2-distance are saved as the second-best match with an l2-distance $l2_2$. This is repeated for every descriptor in image A and B.
+The two descriptors $d_{x_A,y_A}^A$ and $d_{x_B,y_B}^B$ with the lowest l2-distance are saved as the best match with an l2-distance $l2_1$ and the two descriptors with the second lowest l2-distance are saved as the second-best match with an l2-distance $l2_2$. This is repeated for every descriptor in image A and B.
 
 
 ### Ratio Test
-After finding all possible matches, they are filtered by carrying out a ratio test between the best and second-best matches. If the ratio between the l2-distance of best match and the l2-distance of the second best match is below a certain threshold $rt$, the match is kept, otherwise it's discarded.
+After finding all possible matches, they are filtered by carrying out a ratio test between the best and second-best matches. If the ratio between the l2-distance of the best match and the l2-distance of the second best match is below a certain threshold $rt$, the match is kept, otherwise it's discarded.
 
 $$ \frac{l2_1}{l2_2} < rt $$
 
@@ -79,7 +79,7 @@ The above described architecture didn't yield satisfying results for images, tha
 Therefore, they propose the two stage approach, where another stage is added before Stage 1.
 
 ### Generating the Feature Maps
-First the images A and B are propagated through the network and the feature maps $F_A^L$ and $F_B^L$ are extracted, as described in Stage 0.
+First the images A and B are propagated through the network and the feature maps $F^A$ and $F^B$ are extracted in every layer, as described in Stage 0.
 
 ### Dense Nearest Neighbor Search
 Afterwards, a DNNS is carried out in the fifth layer to generate the initial matches as described in Stage 0.
@@ -103,7 +103,7 @@ The architecture is expected to have two main effects when used on noisy images.
 1. Because of the downsampling with the MaxPooling layers, the matches found in the fifth layer are expected to remain robust. Downsampling usually eliminates image noise, therefore the matches found in the deep layers are expected to remain constant.
 2. During the Hierarchical Refinement, matches are better localized, however in the shallow layers of the network, the images are not yet downsampled a lot and therefore more susceptible to image noise.
 
-It is therefore expected, that robust matches are still found on noisy images, however the localization of these images could be affected by image noise. To test this theory, the algorithm was tested against classical algorithms in the following section.
+It is therefore expected, that robust matches are still found on noisy images, however the localization of these matches could be affected by image noise. To test this theory, the algorithm was tested against classical algorithms in the following section.
 
 # Testing the Algorithm
 To test the matching performance of the DFM-Algorithm against classical feature extraction algorithms like SIFT, SURF or AKAZE, the [HPatches][hpatches] dataset has been used. It consists of groups of images with different illuminations and viewing angles, as well as the homographies, that map the positions of the images against each other. 
@@ -126,7 +126,7 @@ In the initial test with the HPatches dataset, the MMA of the DFM-algorithm is b
 The number of features and matches are displayed in the table below, where DFM also produces better results than the classical algorithms.
 
 > [!NOTE]  
-> For DFM, every feature is automatically a match, since the Dense Nearest Neighbor Search is executed directly in the algorithm, while with the classical algorithms, the Nearest Neighbor Search is a separate step.
+> For DFM, every feature is automatically a match, since the Dense Nearest Neighbor Search is executed directly in the algorithm, while with the classical algorithms, the Nearest Neighbor Search is executed after the feature extraction step.
 
 | Algorithm | #Features | #Matches |
 |--------|--------|--------|
@@ -151,7 +151,7 @@ Lastly, the results of all images are averaged and plotted in the image above.
 
 The HEA results show, that DFM still produces the best results for illumination changes at every threshold, however in the viewpoint changes, specifically at lower thresholds, most classical algorithms produce better results. At the 10px threshold, DFM catches up to SIFT and even surpasses KAZE. This suggests, that the DFM-algorithm is most useful for illumination changes and can be used for viewpoint changes, however with a larger localization error than SIFT or AKAZE.
 
-In the table below, the number of matches and number of inliers are displayed, where DFM still produces by far the best results. The number of inliers is returned by the RANSAC-algorithm, when producing the estimated geometric transformation. It indicates how many matches have been used to generate the geometric transformation estimation.
+In the table below, the number of matches and number of inliers are displayed, where DFM still produces by far the best results. The number of inliers is returned by the RANSAC-algorithm, when producing the _estimated homography_. It indicates how many matches have been used to generate the homography.
 
 | Algorithm | #Matches | #Inliers |
 |--------|--------|--------|
@@ -310,7 +310,7 @@ For speckle and salt & pepper noise, DFM doesn't perform quite as bad and lies a
 
 Interestingly, HEA for SIFT and SURF drops less for viewpoint changes, compared to illumination changes when noise is added to the images. AKAZE and KAZE again show only slight drops in HEA for noisy images, regardeless of noise type or if illumination or viewpoint changes are evaluated. However they both perform worse than SIFT due to their worse "starting position" at the original images.
 
-The number of matches and inliers again shows a similar picture to MMA, where both values almost stay identical for classical algorithms and dramatically decrease for DFM. However DFM still manages to find the most inliers, regardless of noise type.
+The number of matches and inliers again shows a similar picture to MMA, where both values stay almost identical for classical algorithms and dramatically decrease for DFM. However DFM still manages to find the most inliers, regardless of noise type.
 One thing to note is, that KAZE and AKAZE manage to increase both the number of inliers and number of matches on images with speckle noise. As of now, no definitive explanation for this behavior has been found, except possibly luckily distributed noise.
 
 
@@ -325,7 +325,7 @@ In succession to producing these results, it had to be evaluated, if the algorit
 Since the viewpoint angles of the test images weren't given, and the noise of the later used camera sensors was not known either, an objective evaluation of the results compared to the real world application cannot really be made. In order to further evaluate the DFM-algorithm, it was decided to implement it into Meshroom and then compare the end-to-end results against the algorithms from the test.  
 Since the research into implementing DFM into Meshroom would also help with implementing other algorithms in case of bad results, this was the next logical step into the research of Deep Feature Matching Algorithms. 
 
-The next section will take you to the Developer Documentation for implementing new Nodes in Meshroom.
+The next section will take you to the Developer Documentation for implementing new Nodes in Meshroom, a final conclusion of the project can be found afterwards.
 
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Meshroom-Overview"><strong>Meshroom »</strong></a></p>
 
