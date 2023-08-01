@@ -7,7 +7,8 @@ The Deep Feature Matching algorithm proposes an all-in-one solution, where featu
 The following section of this wiki examines the paper [DFM: A performance baseline for Deep Feature Matching][dfm-paper] in order to determine, if it is viable for the proposed application. Afterwards experiments with different noise types are carried out to compare the DFM performance against classical algorithms.
 
 # Architecture
-![Architecture of the DFM algorithm][dfm-architecture]
+![Architecture of the DFM algorithm][dfm-architecture]  
+Image: [Efe, Ufuk and Ince, Kutalmis Gokalp and Alatan, Aydin. DFM: A Performance Baseline for Deep Feature Matching][dfm-paper]
 
 The DFM algorithm uses a pretrained VGG-19 convolutional neural network, which consists of a total of 16 convolutional layers and three fully connected layers. Since spatial information is lost in the fully connected layers, only the convolutional layers are used for DFM. The layers are grouped into five sections as the table below shows.
 
@@ -64,7 +65,8 @@ For DFM, the ratio threshold differs for every layer. Ordered by first to last l
 For SIFT, a ratio threshold $rt=0.7$ was found to produce the best results by David G. Lowe. Since the ratio test is carried out multiple times in DFM, higher values have been chosen. The ratios from the first three DFM-layers multiply to $rt = 0.9^3 = 0.729$.
 
 ### Hierarchical Refinement
-![Hierarchical refinement of feature matches][hierarchical-refinement]
+![Hierarchical refinement of feature matches][hierarchical-refinement]  
+Image: [Schürlein, Mirko][cite-mirko]
 
 Since the features have been extracted in the lowest layer, the resolution and therefore positioning of these features is very poor. The original image has been downsampled by the factor 16 in layer 5, therefore we need to refine these original matches.
 In order to do that, for every feature point, the area in the layer above is selected, that influences that feature point. This area is also called receptive field. Since the image is downsampled by $2 \times 2$ maxpooling layers, this area is always $2 \times 2$ pixels.
@@ -116,7 +118,8 @@ The testing of the algorithms has been performed with the [Image Matching Evalua
 ## Initial Test
 
 ### Mean Matching Accuracy (MMA)
-![Mean Matching Accuracy of different algorithms on the HPatches dataset][mma]
+![Mean Matching Accuracy of different algorithms on the HPatches dataset][mma]  
+Image: [Schürlein, Mirko][cite-mirko]
 
 MMA is calculated, by first projecting the positions of the features from image A onto the image B, using the ground-truth homography, that comes with the HPatches dataset. 
 Afterwards, the distance between the features from image B and the projected features from image A can be calculated in pixel-distance.
@@ -138,7 +141,8 @@ The number of features and matches are displayed in the table below, where DFM a
 | SURF | 5997 | 1377 |
 
 ### Homography Estimation Accuracy (HEA)
-![Homography Estimation Accuracy of different algorithms on the HPatches dataset][hea]
+![Homography Estimation Accuracy of different algorithms on the HPatches dataset][hea]  
+Image: [Schürlein, Mirko][cite-mirko]
 
 Only using MMA as a performance measurement isn't enough, since an algorithm that only produces a few, poorly distributed matches would still produce very good results. Such an algorithm however would not be viable for geometric estimation.
 This is the reason, why it is very common, to provide a table with the number of matches along with the plots.
@@ -175,16 +179,16 @@ Sensor noise can be estimated, by adding gaussian noise to the original images. 
 ### Mean Matching Accuracy
 
 #### Gaussian Noise
-![Mean Matching Accuracy of different algorithms using original images and images with gaussian noise][mma-gauss]
-* Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with gaussian noise
+![Mean Matching Accuracy of different algorithms using original images and images with gaussian noise][mma-gauss]  
+Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with gaussian noise. Image: [Schürlein, Mirko][cite-mirko]
 
 #### Speckle Noise
-![Mean Matching Accuracy of different algorithms using original images and images with speckle noise][mma-speckle]
-* Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with speckle noise
+![Mean Matching Accuracy of different algorithms using original images and images with speckle noise][mma-speckle]  
+Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with speckle noise. Image: [Schürlein, Mirko][cite-mirko]
 
 #### Salt & Pepper Noise
-![Mean Matching Accuracy of different algorithms using original images and images with salt & pepper noise][mma-sp]
-* Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with salt & pepper noise
+![Mean Matching Accuracy of different algorithms using original images and images with salt & pepper noise][mma-sp]  
+Mean Matching Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with salt & pepper noise. Image: [Schürlein, Mirko][cite-mirko]
 
 <table>
 <tr><th>Original Images</th><th>Gaussian Noise</th><th>Speckle Noise</th><th>Salt & Pepper Noise</th></tr>
@@ -246,16 +250,16 @@ Another interesting observation is, that the number of features found increases 
 ### Homography Estimation Accuracy
 
 #### Gaussian Noise
-![Homography Estimation Accuracy of different algorithms using original images and images with gaussian noise][hea-gauss]
-* Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with gaussian noise
+![Homography Estimation Accuracy of different algorithms using original images and images with gaussian noise][hea-gauss]  
+Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with gaussian noise. Image: [Schürlein, Mirko][cite-mirko]
 
 #### Speckle Noise
-![Homography Estimation Accuracy of different algorithms using original images and images with speckle noise][hea-speckle]
-* Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with speckle noise
+![Homography Estimation Accuracy of different algorithms using original images and images with speckle noise][hea-speckle]  
+Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with speckle noise. Image: [Schürlein, Mirko][cite-mirko]
 
 #### Salt & Pepper Noise
-![Homography Estimation Accuracy of different algorithms using original images and images with salt & pepper noise][hea-sp]
-* Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with salt & pepper noise
+![Homography Estimation Accuracy of different algorithms using original images and images with salt & pepper noise][hea-sp]  
+Homography Estimation Accuracy test with noisy images. The solid line represents the original images, the dotted line represents images with salt & pepper noise. Image: [Schürlein, Mirko][cite-mirko]
 
 <table>
 <tr><th>Original Images</th><th>Gaussian Noise</th><th>Speckle Noise</th><th>Salt & Pepper Noise</th></tr>
@@ -349,3 +353,4 @@ The next section will take you to the Developer Documentation for implementing n
 [hea-all]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea_all.png
 [vgg-19]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/vgg_19.png
 [cv2-findhomography]: https://docs.opencv.org/3.4/d9/d0c/group__calib3d.html#gafd3ef89257e27d5235f4467cbb1b6a63
+[cite-mirko]: https://github.com/mirkosprojects
