@@ -99,7 +99,7 @@ $$ \frac{l2_1}{l2_2} < rt $$
 ### Mutual Matches
 ![Mutual matches between 2D-descriptors][sift-mutual-nn]
 
-The matches found in the Nearest Neighbor Search don't have to be mutual as the image above shows. Here the descriptor is represented as blue and red dots in 2D-space and therefore has dimensions of $1 \times 2$. The descriptor $d^{A1}$ matches to $d^{B1}$, however both descriptors $d^{B1}$ and $d^{B2}$ match to $d^{A1}$. Therefore only $d^{A1}$, $d^{B1}$ is a mutual match.
+The matches found in the Nearest Neighbor Search don't have to be mutual as the image above shows. Here the descriptor is represented as blue and red dots in 2D-space and therefore has dimensions of $1 \times 2$. The descriptor $d^{A1}$ matches to $d^{B1}$, however both descriptors $d^{B1}$ and $d^{B2}$ match to $d^{A1}$. Therefore only $d^{A1}$, $d^{B1}$ is a mutual match, which has to be tested for by carrying out a Nearest Neighbor Search "in both directions".
 
 
 ## Geometric Transformation Estimation
