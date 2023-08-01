@@ -27,10 +27,10 @@ Between every Section, there is a $2 \times 2$ MaxPooling layer, which means the
 ## Stage 1
 
 ### Generating the Feature Maps
-First the images A and B, that should be matched are propagated through the network and the feature maps at each layer are extracted. We call the feature maps $F_A^L$ and $F_B^L$, where L stands for the corresponding layer of the feature map.
+First the images A and B, that should be matched are propagated through the network and the feature maps $F^A$ and $F^B$ are extracted at every layer. 
 A Feature Map is a 3D-Tensor $F \in \mathbb{R}^{h \times w \times n}$, where $h \times w$ is the spatial resolution of the feature maps and n is the number of channels. See [D2-Net][d2-net] for more information.
 
-A Descriptor d can now be found for all spatial coordinates x and y, by stacking the values of all channels n in a vector.
+A Descriptor d can now be found at the spatial coordinates x and y, by stacking the values of all channels n in a vector.
 
 $$
 d_{x,y} = 
@@ -43,11 +43,10 @@ F_{x,y,n}
 \end{pmatrix}
 $$
 
-A set of all descriptors from image A in layer L are written as $D_A^L$, this is equivalent to the Feature Map $F_A^L$.
 Since the number of channels $n$ in a feature map is dependent on the depth of a layer, the descriptors in DFM are so too, which results in the descriptor size being equal to the layer depth in the table above.
 
 ### Dense Nearest Neighbor Search (DNNS)
-Next a Dense Nearest Neighbor Search (DNNS) is carried out in the deepest (5th) layer of the network. Here, potential matches are found by calculating the l2-distance (or euclidean-distance) between all descriptors of image A and B. The distance between two descriptors $d_{x,y}^A$ and $d_{x,y}^B$ can be calculated by the square root of the quadratic difference of each element;
+Next a Dense Nearest Neighbor Search (DNNS) is carried out in the deepest (5th) layer of the network. Here, potential matches are found by calculating the l2-distance (or euclidean-distance) between all descriptors of image A and B. The distance between two descriptors $d_{x,y}^A$ and $d_{x,y}^B$ can be calculated by the square root of the quadratic difference of each element in $d_{x,y}^A$ and $d_{x,y}^B$.
 
 $$
 l2 = \sqrt{\sum_{j=1}^n{(d_{x,y,j}^A - d_{x,y,j}^B)^2}}
