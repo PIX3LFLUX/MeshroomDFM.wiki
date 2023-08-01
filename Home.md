@@ -29,6 +29,14 @@ Part of the project focuses on evaluation of different Feature Matching Algorith
 
 Since Developer Documentation for creating custom Meshroom Nodes is hard to come by, this project will also give you step by step instructions for building and deploying your own Meshroom Nodes using python and pyinstaller.
 
+<!-- ACKNOWLEDGMENTS -->
+## Acknowledgments
+
+* [Best-README-Template](https://github.com/othneildrew/Best-README-Template)
+* [DFM: A Performance Baseline for Deep Feature Matching][dfm-url]
+* [Alicevision Meshroom][meshroom-url]
+* <a href="https://www.flaticon.com/free-icons/machine-learning" title="machine learning icons">Machine learning icons created by Becris - Flaticon</a>
+
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Installation"><strong>Installation »</strong></a></p>
 
 
