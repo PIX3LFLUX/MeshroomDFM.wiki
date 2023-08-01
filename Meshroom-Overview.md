@@ -16,7 +16,7 @@ Images can be imported by dragging and dropping them into the Images Section.\
 In the Graph Editor section, the current pipeline is displayed. It can be edited by right clicking and adding new nodes or selecting a node and changing it's parameters.\
 The 3D Viewer section can display different outputs of the pipeline, such as the Point Cloud or Meshing.
 
-The following section covers the implementation of custom nodes, by example of the DFM program.
+The following section covers the implementation of custom nodes by example of the DFM program.
 
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Nodes"><strong>Nodes »</strong></a></p>
 
