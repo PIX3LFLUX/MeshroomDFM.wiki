@@ -83,9 +83,6 @@ The bins of all histograms are stored in a vector of the size $16 \cdot 8 = 128$
 
 Since the orientations of the final 16 histograms were calculated relative to the descriptors orientation, the descriptor is invariant to rotation.
 
-### To sum up
-Because of the octaves with different downsampled images and the smoothing with the factor $\sigma$, the features are robust against scaling. Since the descriptor is calculated relative to it's orientation, the algorithm is robust against rotation and distortion.
-
 ## Nearest Neighbor Search
 The next step in the image matching pipeline is feature matching, which searches for similar descriptors in different images. Because the descriptors are represented by vectors, the similarity can be calculated with the l2-distance (or euclidian distance). The formula below shows how to calculate the l2-distance between the two descriptors $d^A$ from image A and $d^B$ from image B, where each descriptor has the dimensions $1 \times n$.
 
@@ -102,9 +99,8 @@ $$ \frac{l2_1}{l2_2} < rt $$
 ### Mutual Matches
 ![Mutual matches between 2D-descriptors][sift-mutual-nn]
 
-In the above described Nearest Neighbor Search, matches have been found by searching for a minimum l2-distance from $d^A$ to $d^B$. However these matches don't have to be mutual as the image above shows. Here the descriptor is represented in 2D-space and therefore has dimensions of $1 \times 2$. Descriptors from image A are displayed as blue dots and descriptors from image B are displayed as red dots. Only the matches with green arrows are mutual matches, while matches with grey arrows only have minimal l2-distance in one direction.
+The matches found in the Nearest Neighbor Search don't have to be mutual as the image above shows. Here the descriptor is represented as blue and red dots in 2D-space and therefore has dimensions of $1 \times 2$. The descriptor $d^{A1}$ matches to $d^{B1}$, however both descriptors $d^{B1}$ and $d^{B2}$ match to $d^{A1}$. Therefore only $d^{A1}$, $d^{B1}$ is a mutual match.
 
-Therefore, it is evaluated, if matches are mutual by repeating the Nearest Neighbor Search "in the other direction".
 
 ## Geometric Transformation Estimation
 Geometric Transformation Estimation is the last step in the above Image Matching Pipeline and essential in order to compute 3D-Scans. However the Deep Feature Matching Architecture only aims to replace the feature detection, feature extraction and feature matching steps. Therefore a deeper analysis of the algorithm used for Geometric Transformation Estimation is not needed.
