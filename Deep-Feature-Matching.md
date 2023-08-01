@@ -322,9 +322,11 @@ However Homography Estimation Accuracy, specifically for viewpoint changes shows
 The difference in MMA and HEA performance of DFM suggests, that DFM largely finds good matches, that are concentrated in an area of an image. Since the matches are good, MMA is good, however if the matches are poorly distributed, HEA can't be accurate.  
 Another possible explanation can be found in the fact, that DFM seems to catch up to the other algorithms for larger thresholds. This suggests, that some matches aren't good but get still propagated to the first layer. If there are too many bad matches, the geometric transformation used to measure HEA is off, resulting in a bad HEA for lower thresholds and a better HEA for higher thresholds.
 
-In succession to producing these results, it had to be evaluated, if the algorithm should be used to further research photogrammetry with or if another Deep Feature Matching algorithm would be better suited.  
+In succession to producing these results, it had to be evaluated, if the algorithm should be used for further photogrammetry research or whether another Deep Feature Matching algorithm would be better suited.  
 Since the viewpoint angles of the test images weren't given, and the noise of the later used camera sensors was not known either, an objective evaluation of the results compared to the real world application cannot really be made. In order to further evaluate the DFM-algorithm, it was decided to implement it into Meshroom and then compare the end-to-end results against the algorithms from the test.  
-Since the research into implementing DFM into Meshroom would also help with implementing other algorithms in case of failure, this was the next logical step into the research of Deep Feature Matching Algorithms. The next section will take you to the Developer Documentation for implementing new Nodes in Meshroom.
+Since the research into implementing DFM into Meshroom would also help with implementing other algorithms in case of bad results, this was the next logical step into the research of Deep Feature Matching Algorithms. 
+
+The next section will take you to the Developer Documentation for implementing new Nodes in Meshroom.
 
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Meshroom-Overview"><strong>Meshroom »</strong></a></p>
 
