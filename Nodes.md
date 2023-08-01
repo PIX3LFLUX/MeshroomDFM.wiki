@@ -15,7 +15,7 @@ class MyNode(desc.CommandLineNode):
     commandLine = 'myExecutable {allParams}'
 ```
 
-Most meshroom nodes are programmed as command line nodes. They use the command to call executables stored in `lib/meshroom/nodes/aliceVision`.\
+Most meshroom nodes are programmed as command line nodes. They use the `commandLine` variable to call executables stored in `lib/meshroom/nodes/aliceVision`.\
 To make a python program executable, you can use pyinstaller. This will be covered in [[Building an Executable|Building-an-Executable]].\
 The benefit of Command Line Nodes is that the program is self-contained in an executable and doesn't depend on any other packages.
 
@@ -122,7 +122,7 @@ class DeepFeatureMatching(desc.CommandLineNode):
 ![Deep Feature Matching Parameters inside the Meshroom Interface][dfm-parameters]
 
 
-The code above shows the complete implementation of the DeepFeatureMatching Node. It contains the two file inputs `sfmData` and `imagePairs`, one integer input `minMatches` and two file outputs `matches` and `features`. The inputs and outputs are displayed in Meshroom as shown in the picture.
+The code above shows the complete implementation of the DeepFeatureMatching Node. It contains the two file inputs `sfmData` and `imagePairs`, one integer input `minMatches` and two file outputs `matches` and `features`. The inputs and outputs are displayed in Meshroom as shown in the picture above.
 
 The `commandLine` variable gets executed in the shell. There are two options to construct the variable:
     
