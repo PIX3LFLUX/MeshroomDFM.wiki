@@ -1,7 +1,7 @@
 If you want to use the Command Line Node to develop your custom Meshroom program, you have to build an executable, that actually runs your program.
 Most Alicevision Nodes are programmed in C++, this documentation however focuses on python. 
 
-The [dfm_wrapper.py][dfm-wrapper-url] get's executed by the DeepFeatureMatching Node with the `commandLine` shell command. Therefore, we need the dfm_analyzer.py to accept input arguments, which is possible with argsparse.
+The [dfm_wrapper.py][dfm-wrapper-url] get's executed by the DeepFeatureMatching Node with the `commandLine` shell command. Therefore, we need the dfm_wrapper.py to accept input arguments, which is possible with the argsparse module.
 
 ```py
 if __name__ == '__main__':
