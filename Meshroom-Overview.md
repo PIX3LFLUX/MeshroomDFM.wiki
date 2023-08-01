@@ -10,15 +10,18 @@ Part of this project, was to deploy a Feature Matching Algorithm into a real-wor
 
 ![meshroom_program][meshroom-gui]
 
-The above image displays the Meshroom User Interface. It is split into the _Images_, _Image Viewer_, _3D Viewer_ and _Graph Editor_ Sections.\
+The above image displays the Meshroom User Interface. It is split into the _Images_, _Image Viewer_, _3D Viewer_ and _Graph Editor_ Sections. The official Meshroom Beginner Tutorial can be found [here][meshroom-tutorial] and the full tutorial, including installation instructions can be found [here][meshroom-manual].
+
 Images can be imported by dragging and dropping them into the Images Section.\
 In the Graph Editor section, the current pipeline is displayed. It can be edited by right clicking and adding new nodes or selecting a node and changing it's parameters.\
 The 3D Viewer section can display different outputs of the pipeline, such as the Point Cloud or Meshing.
 
-**🔴TODO: Add link to meshroom getting started and quick overview🔴**
+The following section covers the implementation of custom nodes, by example of the DFM program.
 
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Nodes"><strong>Nodes »</strong></a></p>
 
 [meshroom-documentation]: https://meshroom-manual.readthedocs.io/en/latest/feature-documentation/core/nodes.html
 [meshroom-devdoc]: https://github.com/natowi/meshroom_external_plugins/wiki/2-DevDoc
 [meshroom-gui]: https://github.com/mirkosprojects/MeshroomDFM/assets/79911312/05542e82-0919-48a2-b3c4-fc438ba33048
+[meshroom-tutorial]: https://meshroom-manual.readthedocs.io/en/latest/tutorials/sketchfab/sketchfab.html
+[meshroom-manual]: https://meshroom-manual.readthedocs.io/en/latest/
