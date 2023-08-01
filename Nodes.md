@@ -144,6 +144,11 @@ The `commandLine` variable gets executed in the shell. There are two options to 
 > Additional GUI Elements can be found in [DevDoc][meshroom-devdoc].  
 > All Elements (`File`, `IntParam`, `FloatParam`, `BoolParam`, `StringParam`, `ListAttribute`, `GroupAttribute`, `ChoiceParam`) can be found in the [desc.py Source Code][meshroom-desc.py].
 
+## Implementing custom Feature Matching Algorithms
+If you wish to implement a custom Feature Detection, Extraction and Matching Algorithm, take a look at the chapter [[Usage|Usage]]. It explains the required file structure of the input and output files, that your algorithm has to follow.
+
+The [dfm_wrapper.py][dfm-wrapper] source code is also worth looking at. It executes the DFM-algorithm and formats it's features and matches according to the structure described in [[Usage|Usage]].
+
 <p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Building-an-Executable"><strong>Building an Executable »</strong></a></p>
 
 [dfm-parameters]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/dfm_parameters.png
@@ -153,3 +158,4 @@ The `commandLine` variable gets executed in the shell. There are two options to 
 [meshroom-desc.py]: https://github.com/alicevision/Meshroom/blob/develop/meshroom/core/desc.py
 [sketchfabupload]: https://github.com/alicevision/meshroom/blob/develop/meshroom/nodes/aliceVision/SketchfabUpload.py
 [building-from-source]: https://github.com/mirkosprojects/MeshroomDFM/wiki/Installation#building-from-source
+[dfm-wrapper]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/dfm_wrapper.py
