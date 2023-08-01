@@ -121,14 +121,13 @@ The testing of the algorithms has been performed with the [Image Matching Evalua
 
 MMA is calculated, by first projecting the positions of the features from image A onto the image B, using the ground-truth homography, that comes with the HPatches dataset. 
 Afterwards, the distance between the features from image B and the projected features from image A can be calculated in pixel-distance.
-To plot the results, the parameter threshold is created, where features with a distance below the threshold are evaluated with an accuracy of 100% and features below or at the threshold with an accuracy of 0%. Calculating the mean value for all matches results in the MMA-plots shown above.
+To plot the results, the parameter threshold is created, where features with a distance below the threshold are evaluated with an accuracy of 100% and features above or at the threshold with an accuracy of 0%. Calculating the average for all matches results in the MMA-plots shown above.
 
 In the initial test with the HPatches dataset, the MMA of the DFM-algorithm is better for every pixel threshold, as can be seen in the image above.
 The number of features and matches are displayed in the table below, where DFM also produces better results than the classical algorithms.
 
 > [!NOTE]  
 > For DFM, every feature is automatically a match, since the Dense Nearest Neighbor Search is executed directly in the algorithm, while with the classical algorithms, the Nearest Neighbor Search is a separate step.
-e
 
 | Algorithm | #Features | #Matches |
 |--------|--------|--------|
@@ -146,12 +145,14 @@ Only using MMA as a performance measurement isn't enough, since an algorithm tha
 This is the reason, why it is very common, to provide a table with the number of matches along with the plots.
 Another way to measure matching performance is by using the Homography Estimation Accuracy.
 
-To calculate HEA, a geometric transformation between image A and image B is calculated from the matched features, which we call _estimated homography_. Afterwards, image A is geometrically transformed by using the _estimated homography_, as well as the _ground-truth homography_, resulting in images $A_{estimated}$ and $A_{ground-truth}$.
-This allows us to calculate the mean pixel-distance between the four corners of $A_{estimated}$ and $A_{ground-truth}$.
+To calculate HEA, a geometric transformation between image A and image B is calculated from the matched features, which we call _estimated homography_. Afterwards, image A is geometrically transformed by using the _estimated homography_, as well as the _ground-truth homography_, resulting in images $A_{estimated}$ and $A_{groundtruth}$.
+This allows us to calculate the average pixel-distance between the four corners of $A_{estimated}$ and $A_{groundtruth}$.
 As in MMA, a pixel threshold is defined for plotting and the accuracy is 100%, if the distance lays below that threshold and otherwise 0%.
 Lastly, the results of all images are averaged and plotted in the image above.
 
 The HEA results show, that DFM still produces the best results for illumination changes at every threshold, however in the viewpoint changes, specifically at lower thresholds, most classical algorithms produce better results. At the 10px threshold, DFM catches up to SIFT and even surpasses KAZE. This suggests, that the DFM-algorithm is most useful for illumination changes and can be used for viewpoint changes, however with a larger localization error than SIFT or AKAZE.
+
+In the table below, the number of matches and number of inliers are displayed, where DFM still produces by far the best results. The number of inliers is returned by the RANSAC-algorithm, when producing the estimated geometric transformation. It indicates how many matches have been used to generate the geometric transformation estimation.
 
 | Algorithm | #Matches | #Inliers |
 |--------|--------|--------|
@@ -164,15 +165,13 @@ The HEA results show, that DFM still produces the best results for illumination 
 
 ## Testing Noisy Images
 In order to test the matching performance of the algorithms on noisy images, the [skimage][skimage] package was used to add artificial noise to the dataset.
-Sensor noise can be estimated, by adding gaussian noise to the original images. Other noise types, such as salt & pepper and speckle where also tested. The parameters used for generating the noise can be seen below.
+Sensor noise can be estimated, by adding gaussian noise to the original images. Other noise types, such as salt & pepper and speckle were also tested. The parameters used for generating the noise can be seen below.
 
 | Noise Type | Parameters |
 |--------|--------|
 | gaussian | mean: 0, variance: 0.01 |
 | speckle | mean: 0.3, variance: 0.01 |
 | salt & pepper | amount: 0.005 |
-
-The two images below show the MMA and HEA results of the algorithms, where the straight line represents the original images, the dotted line represents images with speckle noise and the dashed line represents the images with salt & pepper noise.
 
 ### Mean Matching Accuracy
 
@@ -242,6 +241,9 @@ SIFT and SURF show a major decrease in MMA, especially for gaussian noise, while
 DFM again shows a bigger decrease for viewpoint changes compared to illumination changes.
 Another observation that can be made for DFM, is that the MMA for noisy images seems to catch up to the MMA of the original images for higher pixel thresholds. This seems to suggest, that the localization of matches isn't good, however the matches found in the deeper layers seem to stay robust. This would prove the hypothesis made in the analyzation of the DFM-architecture.
 
+The number of features and matches stays almost identical with any noise type for the classical algorithms, whereas DFM shows a big decrease for gaussian noise, again indicating that the refinement is influenced by noisy images.
+Another interesting observation is, that the number of features found increases slightly for all classical algorithm and especially for SURF on gaussian noise, however the number of matches is lower. This indicates, that the classical feature detection isn't as robust against noise, and instead falsely qualifies noise as feature points. 
+
 ### Homography Estimation Accuracy
 
 #### Gaussian Noise
@@ -308,6 +310,9 @@ DFM is still the best performing algorithm in HEA, when considering illumination
 For speckle and salt & pepper noise, DFM doesn't perform quite as bad and lies about in the middle of the other algorithms.
 
 Interestingly, HEA for SIFT and SURF drops less for viewpoint changes, compared to illumination changes when noise is added to the images. AKAZE and KAZE again show only slight drops in HEA for noisy images, regardeless of noise type or if illumination or viewpoint changes are evaluated. However they both perform worse than SIFT due to their worse "starting position" at the original images.
+
+The number of matches and inliers again shows a similar picture to MMA, where both values almost stay identical for classical algorithms and dramatically decrease for DFM. However DFM still manages to find the most inliers, regardless of noise type.
+One thing to note is, that KAZE and AKAZE manage to increase both the number of inliers and number of matches on images with speckle noise. As of now, no definitive explanation for this behavior has been found, except possibly luckily distributed noise.
 
 
 # Conclusion
