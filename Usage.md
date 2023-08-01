@@ -5,13 +5,15 @@
 
 ### Using the DFM Nodes
 
-![Pipeline for Deep Feature Matching][dfm-pipeline]
+![Pipeline for Deep Feature Matching][dfm-pipeline]  
+Image: [Schürlein, Mirko][cite-mirko]
 
 * To use the DFM Algorithm in Meshroom, create a pipeline as shown above. The DeepFeatureMatchingAnalyzer Node is not necessary.
 
 #### DeepFeatureMatching
 
-![DeepFeatureMatching Node in Meshroom][dfm-node]
+![DeepFeatureMatching Node in Meshroom][dfm-node]  
+Image: [Schürlein, Mirko][cite-mirko]
 
 The DeepFeatureMatching node uses the [DFM: A Performance Baseline for Deep Feature Matching][dfm-url] algorithm to match features between two images. The idea is to replace the [FeatureExtraction][feature-extraction-url], [ImageMatching][image-matching-url] and [FeatureMatching][feature-matching-url] Nodes from Meshroom with an all-in-one solution. 
 
@@ -187,9 +189,11 @@ The Convolutional Neural Network, that is based on the VGG-19 architecture emplo
 
 #### DeepFeatureMatchingAnalyzer
 
-![DeepFeatureMatchingAnalyzer Node in Meshroom][dfm-analyzer-node]
+![DeepFeatureMatchingAnalyzer Node in Meshroom][dfm-analyzer-node]  
+Image: [Schürlein, Mirko][cite-mirko]
 
-![Result of DeepFeatureMatchingAnalyzer Node][dfm-result]
+![Result of DeepFeatureMatchingAnalyzer Node][dfm-result]  
+Image: [Schürlein, Mirko][cite-mirko]
 
 * The DeepFeatureMatchingAnalyzer Node draws all matches between two images as shown above.
 > [!WARNING]  
@@ -208,7 +212,8 @@ The Convolutional Neural Network, that is based on the VGG-19 architecture emplo
 
 #### DFMImageTree
 
-![DFMImageTree Node in Meshroom][dfm-imagetree-node]
+![DFMImageTree Node in Meshroom][dfm-imagetree-node]  
+Image: [Schürlein, Mirko][cite-mirko]
 
 * The DFMImageTree Node allows you to create the inputPairs, that are needed for the DeepFeatureMatching Node
 * The original [Image Matching][image-matching-url] Node from AliceVision relies on previously extracted features to build the pyramid structure and can therefore not be used with the DFM algorithm
@@ -233,3 +238,4 @@ The Convolutional Neural Network, that is based on the VGG-19 architecture emplo
 [feature-extraction-url]: https://alicevision.org/#photogrammetry/natural_feature_extraction
 [image-matching-url]: https://alicevision.org/#photogrammetry/image_matching
 [feature-matching-url]: https://alicevision.org/#photogrammetry/feature_matching
+[cite-mirko]: https://github.com/mirkosprojects
