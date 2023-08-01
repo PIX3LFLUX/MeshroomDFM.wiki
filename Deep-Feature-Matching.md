@@ -1,17 +1,15 @@
 The Classical Feature Matching Pipeline has certain problems with high image noise and images, where the exposure varies drastically.
-Another possible point of failure lies in the architecture of the pipeline itself, where certain independent algorithms are run independently from each other. This means, that errors are multiplied by the subsequent steps in the pipeline.
+Another possible point of failure lies in the architecture of the pipeline itself, where the individual algorithms are run independently from each other. This means, that errors are multiplied by the subsequent steps in the pipeline.
 
 In recent years, a new concept of Deep Feature Matching has been proposed and researched, where the superior semantic capabilities of the deeper layers in convolutional neural networks are used to make matches more robust against factors such as noise and exposure variation and the lower layers are used to refine the features in pixel-coordinates.
 The Deep Feature Matching algorithm proposes an all-in-one solution, where feature extraction and feature matching are merged into one step, therefore reducing the number of factors, where errors can occur.
 
-**🔴TODO: Add general description, of why CNNs promise better performance🔴**
-
-The following section of this wiki examines the paper [DFM: A performance baseline for Deep Feature Matching][dfm-paper] in order to determine, if it is viable for the proposed application. Some experiments with noisy images and different algorithms will be carried out.
+The following section of this wiki examines the paper [DFM: A performance baseline for Deep Feature Matching][dfm-paper] in order to determine, if it is viable for the proposed application. Afterwards experiments with different noise types are carried out to compare the DFM performance against classical algorithms.
 
 # Architecture
 ![Architecture of the DFM algorithm][dfm-architecture]
 
-The DFM algorithm uses a pretrained VGG-19 convolutional neural network, which consists of a total of 16 convolutional layers and three fully connected layers. Since spatial information is lost in the fully connected layers, only the convolutional layers are used for DFM. The layers are grouped as into sections.
+The DFM algorithm uses a pretrained VGG-19 convolutional neural network, which consists of a total of 16 convolutional layers and three fully connected layers. Since spatial information is lost in the fully connected layers, only the convolutional layers are used for DFM. The layers are grouped into five sections as the table below shows.
 
 | Section | Layers | Layer Size | Layer Depth |
 |---------|---------|---------|---------|
@@ -22,7 +20,7 @@ The DFM algorithm uses a pretrained VGG-19 convolutional neural network, which c
 | Section 5 | conv_5_1, conv_5_2, conv_5_3, conv_5_4 | $3 \times 3$ | 512 |
 
 > [!NOTE]  
-> These sections are (**🔴incorrectly🔴**) called layers in the paper, which is why in the following parts, the network will be referred to as having only 5 layers.
+> These sections are incorrectly called layers in the paper, which is why in the following parts, the network will be referred to as having only 5 layers.
 
 Between every Section, there is a $2 \times 2$ MaxPooling layer, which means the image is downscaled to $\frac{1}{16}$ the size of the original image at section 5.
 
@@ -45,35 +43,34 @@ F_{x,y,n}
 \end{pmatrix}
 $$
 
-A set of all descriptors from image A in layer L are written as $D_A^L$.
+A set of all descriptors from image A in layer L are written as $D_A^L$, this is equivalent to the Feature Map $F_A^L$.
 Since the number of channels $n$ in a feature map is dependent on the depth of a layer, the descriptors in DFM are so too, which results in the descriptor size being equal to the layer depth in the table above.
 
 ### Dense Nearest Neighbor Search (DNNS)
-Next a Dense Nearest Neighbor Search (DNNS) is carried out in the deepest (5th) layer of the network. Here, potential matches are found by calculating the l2-distance (or euclidean-distance) between all descriptors of image A and B. The distance between two descriptors $d_{xy}^A$ and $d_{xy}^B$ can be calculated by the square root of the quadratic difference of each element;
+Next a Dense Nearest Neighbor Search (DNNS) is carried out in the deepest (5th) layer of the network. Here, potential matches are found by calculating the l2-distance (or euclidean-distance) between all descriptors of image A and B. The distance between two descriptors $d_{x,y}^A$ and $d_{x,y}^B$ can be calculated by the square root of the quadratic difference of each element;
 
 $$
 l2 = \sqrt{\sum_{j=1}^n{(d_{x,y,j}^A - d_{x,y,j}^B)^2}}
 $$
 
-Descriptors with the lowest l2-distance are saved as matches $l2_1$ and descriptors with the second lowest l2-distance are saved as second-best matches $l2_2$.
+The two descriptors $d_{x,y}^A$ and $d_{x,y}^B$ with the lowest l2-distance are saved as the best match with an l2-distance $l2_1$ and the two descriptors with the second lowest l2-distance are saved as the second-best match with an l2-distance $l2_2$. This is repeated for every descriptor in image A and B.
 
 
 ### Ratio Test
-After finding all possible matches, they are filtered by carrying out a ratio test between the best and second-best matches. If the ratio between best match and second best match is below a certain threshold $rt$, the match is kept, otherwise it's discarded.
+After finding all possible matches, they are filtered by carrying out a ratio test between the best and second-best matches. If the ratio between the l2-distance of best match and the l2-distance of the second best match is below a certain threshold $rt$, the match is kept, otherwise it's discarded.
 
 $$ \frac{l2_1}{l2_2} < rt $$
 
-For DFM, the ratio threshold differs for every layer, ordered by first to last layer, the ratio thresholds are 0.9, 0.9, 0.9, 0.9, 0.95.  
-For SIFT, a ratio threshold $rt=0.7$ was found to produce the best results. Since the ratio test is carried out multiple times in DFM, higher values have been chosen. The ratios from the first three DFM-layers multiply to $rt = 0.9^3 = 0.729$.
+For DFM, the ratio threshold differs for every layer. Ordered by first to last layer, the ratio thresholds are 0.9, 0.9, 0.9, 0.9, 0.95.  
+For SIFT, a ratio threshold $rt=0.7$ was found to produce the best results by David G. Lowe. Since the ratio test is carried out multiple times in DFM, higher values have been chosen. The ratios from the first three DFM-layers multiply to $rt = 0.9^3 = 0.729$.
 
 ### Hierarchical Refinement
 ![Hierarchical refinement of feature matches][hierarchical-refinement]
 
 Since the features have been extracted in the lowest layer, the resolution and therefore positioning of these features is very poor. The original image has been downsampled by the factor 16 in layer 5, therefore we need to refine these original matches.
-In order to do that, for every feature point, the area in the layer above is selected, that influences that feature point (receptive field). Since the image is downsampled by $2 \times 2$ maxpooling layers, this area is always $2 \times 2$ pixels.
+In order to do that, for every feature point, the area in the layer above is selected, that influences that feature point. This area is also called receptive field. Since the image is downsampled by $2 \times 2$ maxpooling layers, this area is always $2 \times 2$ pixels.
 
-In this area, DNNS is carried out again.
-This can have three possible outcomes, that can be observed in the illustration above on the right side. 
+In this area, DNNS is carried out again, which can have three possible outcomes, that can be observed in the image above on the right side. 
 1. The match is refined and propagates another layer up (purple and green matches)
 2. The match is discarded (yellow match)
 3. The match is split into multiple matches (blue match)
@@ -102,9 +99,9 @@ The algorithm can be run in one of the two following configurations.
 * **Stage 1:** Is generally faster and yields similar performance for images, that are good aligned.
 
 ## Expectation of performance with noisy images
-The architecture is expected to have the two following effects when used on noisy images.
+The architecture is expected to have two main effects when used on noisy images.
 
-1. Because of the downsampling using MaxPooling layers, the matches found in the fifth layer are expected to remain robust. Downsampling usually eliminates image noise, therefore the matches found in the deep layers are expected to remain constant.
+1. Because of the downsampling with the MaxPooling layers, the matches found in the fifth layer are expected to remain robust. Downsampling usually eliminates image noise, therefore the matches found in the deep layers are expected to remain constant.
 2. During the Hierarchical Refinement, matches are better localized, however in the shallow layers of the network, the images are not yet downsampled a lot and therefore more susceptible to image noise.
 
 It is therefore expected, that robust matches are still found on noisy images, however the localization of these images could be affected by image noise. To test this theory, the algorithm was tested against classical algorithms in the following section.
