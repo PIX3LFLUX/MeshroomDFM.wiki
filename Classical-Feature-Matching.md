@@ -3,7 +3,8 @@ The Image Matching Pipeline is the part of the Photogrammetry program, that sear
 Photogrammetry programs such as AliceVision Meshroom can use additional algorithms, which together with the Image Matching Pipeline results in the Photogrammetry Pipeline.
 Let's first take a look at an example for a classical Image Matching Pipeline.
 
-![Classical Image Matching Pipeline][classical-pipeline]
+![Classical Image Matching Pipeline][classical-pipeline]  
+Image: [Schürlein, Mirko][cite-mirko]
 
 The Image Matching Pipeline above is split into the four steps `Feature Detection`, `Feature Extraction`, `Feature Matching` and `Geometric Transformation Estimation`.
 
@@ -34,7 +35,8 @@ Todays most used algorithm for feature detection and extraction is the Scale Inv
 It produces 128-element sized vectors, called descriptors, for every keypoint, that encode information about a keypoints local region and orientation. The following section will give a quick introduction to the methodology behind SIFT in order to reference similarities with the later proposed Deep Feature Matching Algorithm. 
 
 ### Difference of Gaussian (DoG) Pyramid
-![SIFT Pyramid][sift-pyramid]
+![SIFT Pyramid][sift-pyramid]  
+Image: [Lowe, D.G. Distinctive Image Features from Scale-Invariant Keypoints][cite-sift-url]
 
 First, a scale space $L(x,y,\sigma)$ is produced by blurring the original image $I(x,y)$ with the gaussian function $G(x,y,\sigma)$.
 
@@ -52,7 +54,8 @@ Multiple octaves are created by downscaling the original image multiple times an
 Next the Difference of Gaussian (DoG) pyramid is calculated as the difference of two neighboring images in an octave. The DoG pyramid is displayed in the image above on the right.
 
 ### Searching for extrema
-![SIFT Extrema][sift-extrema]
+![SIFT Extrema][sift-extrema]  
+Image: [Lowe, D.G. Distinctive Image Features from Scale-Invariant Keypoints][cite-sift-url]
 
 In the two middle images of an octave, the algorithm searches for extrema by looking at each pixel and determining if it has the maximum or minimum value of it's neighboring 26 pixels. This step is repeated in every octave.
 
@@ -61,7 +64,8 @@ In the next step, the features found are examined using various stability condit
 Lastly, keypoints that lie on edges have to be filtered by evaluating the curvature around the keypoint. 
 
 ### Caclulating the Orientation
-![Histogram, divided in 10 degree bins][sift-histogram]
+![Histogram, divided in 10 degree bins][sift-histogram]  
+Image: [Deepanshu Tyagi, Introduction to SIFT(Scale Invariant Feature Transform][cite-medium-sift]
 
 In a defined region around the keypoint, the gradient orientations $\theta$ and magnitudes $m$ are calculated from the formulas below and the results are entered into a histogram with 36 10° bins, that can be seen in the image above. 
 
@@ -77,7 +81,8 @@ The maximum bin is the orientation of the keypoint. If there is another bin, tha
 Keypoints can be discarded if no dominating orientation is found.
 
 ### Calculating the Descriptor
-![SIFT Descriptor][sift-descriptor]
+![SIFT Descriptor][sift-descriptor]  
+Image: [Deepanshu Tyagi, Introduction to SIFT(Scale Invariant Feature Transform][cite-medium-sift]
 
 A $16 \times 16$ grid is laid around the keypoint, which is divided into 16 $4 \times 4$ areas as displayed in the image above. For all 16 of the $4 \times 4$ areas, a new histogram of gradient orientations is calculated with 8 45° bins. It is important to note, that the gradient orientations are calculated relative to the orientation of the descriptor, that was calculated one step before.
 The bins of all histograms are stored in a vector of the size $16 \cdot 8 = 128$, that is called the descriptor.
@@ -101,7 +106,8 @@ To filter out matches, that lie too close to each other, a ratio test is carried
 $$ \frac{l2_1}{l2_2} < rt $$
 
 ### Mutual Matches
-![Mutual matches between 2D-descriptors][sift-mutual-nn]
+![Mutual matches between 2D-descriptors][sift-mutual-nn]  
+Image: [Schürlein, Mirko][cite-mirko]
 
 The matches found in the Nearest Neighbor Search don't have to be mutual as the image above shows. Here the descriptors are represented as blue and red dots in 2D-space and therefore have dimensions of $1 \times 2$. The descriptor $d^{A1}$ matches to $d^{B1}$, however both descriptors $d^{B1}$ and $d^{B2}$ match to $d^{A1}$. Therefore only $d^{A1}$, $d^{B1}$ is a mutual match, which has to be tested for by carrying out a Nearest Neighbor Search "in both directions".
 
@@ -118,3 +124,6 @@ Geometric Transformation Estimation is the last step in the above Image Matching
 [sift-histogram]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/sift_histogram.png
 [sift-extrema]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/sift_local_extrema.jpg
 [sift-mutual-nn]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/sift_mutual_nn.png
+[cite-sift-url]: https://doi.org/10.1023/B:VISI.0000029664.99615.94
+[cite-medium-sift]: https://medium.com/data-breach/introduction-to-sift-scale-invariant-feature-transform-65d7f3a72d40
+[cite-mirko]: https://github.com/mirkosprojects
