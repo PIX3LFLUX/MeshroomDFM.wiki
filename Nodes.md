@@ -113,7 +113,8 @@ class DeepFeatureMatching(desc.CommandLineNode):
     ]
 ```
 
-![Deep Feature Matching Parameters inside the Meshroom Interface][dfm-parameters]
+![Deep Feature Matching Parameters inside the Meshroom Interface][dfm-parameters]  
+Image: [Schürlein, Mirko][cite-mirko]
 
 
 The code above shows the complete implementation of the DeepFeatureMatching Node. It contains the two file inputs `sfmData` and `imagePairs`, one integer input `minMatches` and two file outputs `matches` and `features`. The inputs and outputs are displayed in Meshroom as shown in the picture above.
@@ -153,3 +154,4 @@ The [dfm_wrapper.py][dfm-wrapper] source code is also worth looking at. It execu
 [sketchfabupload]: https://github.com/alicevision/meshroom/blob/develop/meshroom/nodes/aliceVision/SketchfabUpload.py
 [building-from-source]: https://github.com/mirkosprojects/MeshroomDFM/wiki/Installation#building-from-source
 [dfm-wrapper]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/dfm_wrapper.py
+[cite-mirko]: https://github.com/mirkosprojects
