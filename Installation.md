@@ -11,7 +11,7 @@ Building the binaries yourself.
 
 * Download the project
   ```sh
-  git clone https://github.com/mirkosprojects/MeshroomDFM.git
+  git clone https://github.com/PIX3LFLUX/MeshroomDFM.git
   ```
 
 * Navigate to the project directory
@@ -47,7 +47,7 @@ Building the binaries yourself.
   cp DeepFeatureMatching.py DeepFeatureMatchingAnalyzer.py DFMImageTree.py <your_meshroom_folder>/lib/meshroom/nodes/aliceVision/     # move the python nodes to meshroom
   ```
 
-<p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Usage"><strong>Usage »</strong></a></p>
+<p align="right"><a href="https://github.com/PIX3LFLUX/MeshroomDFM/wiki/Usage"><strong>Usage »</strong></a></p>
 
-[latest-release]: https://github.com/mirkosprojects/MeshroomDFM/releases/latest/
+[latest-release]: https://github.com/PIX3LFLUX/MeshroomDFM/releases/latest/
 [alicevision-requirements-url]: https://meshroom-manual.readthedocs.io/en/bibtex1/install/requirements/requirements.html
