@@ -143,13 +143,13 @@ If you wish to implement a custom Feature Detection, Extraction or Matching Algo
 
 The [dfm_wrapper.py][dfm-wrapper] source code is also worth looking at. It executes the DFM-algorithm and formats it's features and matches according to the structure described in [[Usage|Usage]].
 
-<p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Building-an-Executable"><strong>Building an Executable »</strong></a></p>
+<p align="right"><a href="https://github.com/PIX3LFLUX/MeshroomDFM/wiki/Building-an-Executable"><strong>Building an Executable »</strong></a></p>
 
-[dfm-parameters]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/dfm_parameters.png
+[dfm-parameters]: https://github.com/PIX3LFLUX/MeshroomDFM/blob/main/images/dfm_parameters.png
 [dfm-analyzer-parameters]: images/dfm_analyzer_parameters.png
 [dfm-imagertree-parameters]: images/dfm_imagetree_parameters.png
 [meshroom-devdoc]: https://github.com/natowi/meshroom_external_plugins/wiki/2-DevDoc
 [meshroom-desc.py]: https://github.com/alicevision/Meshroom/blob/develop/meshroom/core/desc.py
 [sketchfabupload]: https://github.com/alicevision/meshroom/blob/develop/meshroom/nodes/aliceVision/SketchfabUpload.py
-[building-from-source]: https://github.com/mirkosprojects/MeshroomDFM/wiki/Installation#building-from-source
-[dfm-wrapper]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/dfm_wrapper.py
+[building-from-source]: https://github.com/PIX3LFLUX/MeshroomDFM/wiki/Installation#building-from-source
+[dfm-wrapper]: https://github.com/PIX3LFLUX/MeshroomDFM/blob/main/dfm_wrapper.py
