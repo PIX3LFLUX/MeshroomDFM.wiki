@@ -11,7 +11,7 @@ Part of the currently used algorithms date back many years, where only increment
 
 In order to analyze ways to improve on these highly optimized and researched algorithms, this Wiki will first take a look at the classical Image Matching / Photogrammetry Pipeline and later propose research and evaluation of newer Deep Feature Matching algorithms.
 
-<p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Classical-Feature-Matching"><strong>Classical Feature Matching »</strong></a></p>
+<p align="right"><a href="https://github.com/PIX3LFLUX/MeshroomDFM/wiki/Classical-Feature-Matching"><strong>Classical Feature Matching »</strong></a></p>
 
 [hskanner-url]: https://github.com/PIX3LFLUX/HSKAnner/tree/master#:~:text=Insights-,HSKAnner,-Public
 [dfm-url]: https://github.com/ufukefe/DFM
