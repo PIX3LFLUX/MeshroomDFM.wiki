@@ -19,11 +19,11 @@ The 3D Viewer section can display different outputs of the pipeline, such as the
 
 The following section covers the implementation of custom nodes by example of the DFM program.
 
-<p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Nodes"><strong>Nodes »</strong></a></p>
+<p align="right"><a href="https://github.com/PIX3LFLUX/MeshroomDFM/wiki/Nodes"><strong>Nodes »</strong></a></p>
 
 [meshroom-documentation]: https://meshroom-manual.readthedocs.io/en/latest/feature-documentation/core/nodes.html
 [meshroom-devdoc]: https://github.com/natowi/meshroom_external_plugins/wiki/2-DevDoc
-[meshroom-gui]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/meshroom_program.png
+[meshroom-gui]: https://github.com/PIX3LFLUX/MeshroomDFM/blob/main/images/meshroom_program.png
 [meshroom-tutorial]: https://meshroom-manual.readthedocs.io/en/latest/tutorials/sketchfab/sketchfab.html
 [meshroom-manual]: https://meshroom-manual.readthedocs.io/en/latest/
 [cite-mirko]: https://github.com/mirkosprojects
