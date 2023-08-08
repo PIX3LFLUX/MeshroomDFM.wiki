@@ -331,26 +331,26 @@ Since the research into implementing DFM into Meshroom would also help with impl
 
 The next section will take you to the Developer Documentation for implementing new Nodes in Meshroom, a final conclusion of the project can be found afterwards.
 
-<p align="right"><a href="https://github.com/mirkosprojects/MeshroomDFM/wiki/Meshroom-Overview"><strong>Meshroom »</strong></a></p>
+<p align="right"><a href="https://github.com/PIX3LFLUX/MeshroomDFM/wiki/Meshroom-Overview"><strong>Meshroom »</strong></a></p>
 
 
-[dfm-architecture]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/dfm_architecture.png
-[hierarchical-refinement]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hierarchial_refinement.png
+[dfm-architecture]: https://github.com/PIX3LFLUX/MeshroomDFM/blob/main/images/dfm_architecture.png
+[hierarchical-refinement]: https://github.com/PIX3LFLUX/MeshroomDFM/blob/main/images/hierarchial_refinement.png
 [hpatches]: https://github.com/hpatches/hpatches-dataset
 [ime-url]: https://github.com/mirkosprojects/IME
 [d2-net]: https://openaccess.thecvf.com/content_CVPR_2019/html/Dusmanu_D2-Net_A_Trainable_CNN_for_Joint_Description_and_Detection_of_CVPR_2019_paper.html
 [dfm-paper]: https://doi.org/10.48550/arXiv.2106.07791
 [skimage]: https://scikit-image.org/
-[mma]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/mma.png
-[hea]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea.png
-[mma-sp]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/mma_sp.png
-[hea-sp]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea_sp.png
-[mma-speckle]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/mma_speckle.png
-[hea-speckle]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea_speckle.png
-[mma-gauss]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/mma_gauss.png
-[hea-gauss]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea_gauss.png
-[mma-all]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/mma_all.png
-[hea-all]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/hea_all.png
-[vgg-19]: https://github.com/mirkosprojects/MeshroomDFM/blob/main/images/vgg_19.png
+[mma]: https://github.com/PIX3LFLUX/MeshroomDFM/blob/main/images/mma.png
+[hea]: https://github.com/PIX3LFLUX/MeshroomDFM/blob/main/images/hea.png
+[mma-sp]: https://github.com/PIX3LFLUX/MeshroomDFM/blob/main/images/mma_sp.png
+[hea-sp]: https://github.com/PIX3LFLUX/MeshroomDFM/blob/main/images/hea_sp.png
+[mma-speckle]: https://github.com/PIX3LFLUX/MeshroomDFM/blob/main/images/mma_speckle.png
+[hea-speckle]: https://github.com/PIX3LFLUX/MeshroomDFM/blob/main/images/hea_speckle.png
+[mma-gauss]: https://github.com/PIX3LFLUX/MeshroomDFM/blob/main/images/mma_gauss.png
+[hea-gauss]: https://github.com/PIX3LFLUX/MeshroomDFM/blob/main/images/hea_gauss.png
+[mma-all]: https://github.com/PIX3LFLUX/MeshroomDFM/blob/main/images/mma_all.png
+[hea-all]: https://github.com/PIX3LFLUX/MeshroomDFM/blob/main/images/hea_all.png
+[vgg-19]: https://github.com/PIX3LFLUX/MeshroomDFM/blob/main/images/vgg_19.png
 [cv2-findhomography]: https://docs.opencv.org/3.4/d9/d0c/group__calib3d.html#gafd3ef89257e27d5235f4467cbb1b6a63
 [cite-mirko]: https://github.com/mirkosprojects
